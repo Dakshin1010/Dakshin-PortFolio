@@ -578,14 +578,23 @@
   border-top: 1px solid rgba(17, 17, 17, 0.06);
 }
 
+.skills-section {
+  overflow-x: clip;
+}
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-.skill-card {
+.skills-grid .skill-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   padding: clamp(1.45rem, 2.4vw, 2rem);
+  padding-bottom: clamp(7.6rem, 9.4vw, 8.6rem);
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px);
@@ -594,17 +603,290 @@
   box-shadow:
     0 14px 34px rgba(17, 17, 17, 0.045),
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.28s ease,
     border-color 0.28s ease;
+  will-change: transform, opacity;
 }
 
-.skill-card:hover {
+/* Hidden state (above OR below the Skills section) */
+.skills-grid .skill-card:nth-child(1) {
+  opacity: 0;
+  transform: translateX(-110px);
+}
+
+.skills-grid .skill-card:nth-child(2) {
+  opacity: 0;
+  transform: scale(0.72) translateY(35px);
+}
+
+.skills-grid .skill-card:nth-child(3) {
+  opacity: 0;
+  transform: translateX(110px);
+}
+
+/* Visible state (when scrolled into Skills from About OR back up from Experience) */
+.skills-grid.is-visible .skill-card:nth-child(1),
+.skills-grid.is-visible .skill-card:nth-child(2),
+.skills-grid.is-visible .skill-card:nth-child(3) {
+  opacity: 1;
+  transform: translateX(0) translateY(0) scale(1);
+}
+
+.skills-grid.is-visible .skill-card:hover {
   transform: translateY(-4px);
+  transition-duration: 0.28s;
   border-color: rgba(17, 17, 17, 0.16);
   box-shadow:
     0 22px 44px rgba(17, 17, 17, 0.08),
     inset 0 1px 0 #ffffff;
+}
+
+.skill-card__content {
+  position: relative;
+  z-index: 10;
+}
+
+.skill-card__visual {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 124px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.skills-grid.is-visible .skill-card:hover .skill-card__visual {
+  opacity: 0.72;
+}
+
+.skill-bg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --- Connected 6s Looping Animation Story: Frontend -> Backend -> Database --- */
+
+/* Card 1: Frontend — Bigger robot presses DATA button (0%–35% of 6s cycle) */
+.skill-fe-arm {
+  transform-origin: 70px 66px;
+  animation: skillFeArmPress 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.skill-fe-btn-cap {
+  animation: skillFeButtonPress 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.skill-fe-ripple {
+  transform-origin: 190px 80px;
+  opacity: 0;
+  animation: skillFeRipple 6s ease-out infinite;
+}
+
+.skill-fe-packet {
+  opacity: 0;
+  transform: translate(224px, 80px);
+  animation: skillFePacketSend 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.skill-fe-antenna {
+  animation: skillFeAntennaPulse 6s ease-in-out infinite;
+}
+
+.skill-fe-eye {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: skillFeBlink 6s ease-in-out infinite;
+}
+
+.skill-fe-track {
+  animation: skillTrackFlow 2.2s linear infinite;
+}
+
+@keyframes skillFeArmPress {
+  0%, 7% { transform: rotate(0deg); }
+  12.5%, 16.5% { transform: rotate(10deg); }
+  24%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes skillFeButtonPress {
+  0%, 10% { transform: translateY(0); }
+  12.5%, 16.5% { transform: translateY(4.2px); }
+  22%, 100% { transform: translateY(0); }
+}
+
+@keyframes skillFeRipple {
+  0%, 12% { transform: scale(0.92); opacity: 0; }
+  14% { transform: scale(1); opacity: 0.95; }
+  30%, 100% { transform: scale(1.62); opacity: 0; }
+}
+
+@keyframes skillFePacketSend {
+  0%, 15% { transform: translate(224px, 80px); opacity: 0; }
+  17% { transform: translate(228px, 80px); opacity: 1; }
+  33% { transform: translate(324px, 80px); opacity: 1; }
+  35%, 100% { transform: translate(328px, 80px); opacity: 0; }
+}
+
+@keyframes skillFeAntennaPulse {
+  0%, 10%, 28%, 100% { opacity: 0.55; }
+  14%, 19% { opacity: 1; }
+}
+
+@keyframes skillFeBlink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.12); }
+}
+
+/* Card 2: Backend & APIs — Flowing pipeline (30%–68% of 6s cycle) */
+.skill-be-dash {
+  animation: skillTrackFlow 1.8s linear infinite;
+}
+
+.skill-be-gear {
+  transform-origin: 0 0;
+  animation: skillBeGearSpin 10s linear infinite;
+}
+
+.skill-be-packet {
+  opacity: 0;
+  transform: translate(-10px, 62px);
+  animation: skillBePacketFlow 6s linear infinite;
+}
+
+.skill-be-packet--trail {
+  animation-delay: 0.16s;
+}
+
+.skill-be-ring {
+  transform-origin: 0 0;
+  opacity: 0;
+}
+
+.skill-be-ring--1 {
+  animation: skillBeNodePulse1 6s ease-out infinite;
+}
+
+.skill-be-ring--2 {
+  animation: skillBeNodePulse2 6s ease-out infinite;
+}
+
+@keyframes skillTrackFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes skillBeGearSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes skillBePacketFlow {
+  0%, 29% { transform: translate(-10px, 62px); opacity: 0; }
+  31% { transform: translate(2px, 62px); opacity: 1; }
+  66% { transform: translate(320px, 62px); opacity: 1; }
+  68%, 100% { transform: translate(330px, 62px); opacity: 0; }
+}
+
+@keyframes skillBeNodePulse1 {
+  0%, 40% { transform: scale(0.95); opacity: 0; }
+  43% { transform: scale(1.04); opacity: 0.85; }
+  56%, 100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes skillBeNodePulse2 {
+  0%, 52% { transform: scale(0.95); opacity: 0; }
+  55% { transform: scale(1.04); opacity: 0.85; }
+  68%, 100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* Card 3: Databases & Docker — Return robot pulls 5-row table record & sends it back left */
+.skill-db-track {
+  animation: skillTrackFlowReverse 2s linear infinite;
+}
+
+.skill-db-robot {
+  transform-origin: 42px 60px;
+  animation: skillDbRobotTurn 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.skill-db-arm-right {
+  transform-origin: 63px 65px;
+  animation: skillDbArmPull 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.skill-db-arm-left {
+  transform-origin: 21px 67px;
+  animation: skillDbArmSend 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.skill-db-antenna {
+  animation: skillFeAntennaPulse 6s ease-in-out infinite;
+}
+
+.skill-db-eye {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: skillFeBlink 6s ease-in-out infinite;
+}
+
+.skill-db-packet-return {
+  opacity: 0;
+  transform: translate(96px, 80px);
+  animation: skillDbPacketReturn 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.skill-db-row {
+  animation: skillDbRowPull 30s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.skill-db-row--1 { animation-delay: 0s; }
+.skill-db-row--2 { animation-delay: 6s; }
+.skill-db-row--3 { animation-delay: 12s; }
+.skill-db-row--4 { animation-delay: 18s; }
+.skill-db-row--5 { animation-delay: 24s; }
+
+@keyframes skillTrackFlowReverse {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 24; }
+}
+
+@keyframes skillDbRobotTurn {
+  0%, 62% { transform: translateX(0) rotate(0deg); }
+  68%, 74% { transform: translateX(3px) rotate(2.5deg); }
+  80%, 88% { transform: translateX(-4px) rotate(-3deg); }
+  94%, 100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes skillDbArmPull {
+  0%, 62% { transform: rotate(0deg); }
+  67%, 72% { transform: rotate(-6deg); }
+  77%, 85% { transform: rotate(6deg); }
+  92%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes skillDbArmSend {
+  0%, 76% { transform: rotate(0deg); }
+  82%, 87% { transform: rotate(-14deg); }
+  94%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes skillDbPacketReturn {
+  0%, 79% { transform: translate(94px, 80px); opacity: 0; }
+  82% { transform: translate(90px, 80px); opacity: 1; }
+  96% { transform: translate(-4px, 80px); opacity: 1; }
+  99%, 100% { transform: translate(-10px, 80px); opacity: 0; }
+}
+
+@keyframes skillDbRowPull {
+  0%, 12.6% { transform: translateX(0); filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
+  14.2% { transform: translateX(-20px); filter: drop-shadow(-3px 0 8px rgba(56, 189, 248, 0.55)); }
+  16.4% { transform: translateX(-20px); filter: drop-shadow(-3px 0 8px rgba(56, 189, 248, 0.55)); }
+  18.5%, 100% { transform: translateX(0); filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
 }
 
 .skill-card__top {
@@ -647,23 +929,270 @@
   border: 1px solid rgba(17, 17, 17, 0.09);
 }
 
+.experience-section {
+  overflow-x: clip;
+}
+
 .experience-list {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.5rem;
+}
+
+/* Static wrapper observed by IntersectionObserver (never moves) */
+.experience-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 0;
 }
 
 .experience-card {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  max-width: 800px;
+  min-width: 0;
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 170px 1fr;
   gap: 1.5rem;
   padding: clamp(1.5rem, 2.5vw, 2rem);
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(17, 17, 17, 0.08);
   box-shadow: 0 12px 30px rgba(17, 17, 17, 0.04);
+  opacity: 0;
+  transform: translateX(-110px);
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+  will-change: transform, opacity;
+}
+
+.experience-stage.is-visible .experience-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.experience-stage.is-visible .experience-card:hover {
+  border-color: rgba(17, 17, 17, 0.14);
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.065);
+}
+
+/* Articulated Two-Pose Pure-SVG Developer Character (no PNG/JPG) */
+.dev-svg-char {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 198px;
+  width: 198px;
+  height: 314px;
+  margin-left: -12px;
+  margin-bottom: -8px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(210px);
+  transition:
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.experience-stage.is-visible .dev-svg-char {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.dev-svg-char__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 900px;
+}
+
+.dev-svg-char__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Pose A (side-profile facing LEFT) — visible during 0s -> 1.15s, turns out at 1.15s */
+.char-walk-profile {
+  opacity: 1;
+  transform: rotateY(0deg);
+}
+
+.experience-stage.is-visible .char-walk-profile {
+  animation: charWalkTurnOut 0.32s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1.15s forwards;
+}
+
+/* Pose B (front-facing leaning pose) — hidden until 1.18s, turns in cleanly facing viewer */
+.char-front-lean {
+  opacity: 0;
+  transform: rotateY(90deg);
+}
+
+.experience-stage.is-visible .char-front-lean {
+  animation: charFrontTurnIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) 1.18s forwards;
+}
+
+/* Phase 1: Side-profile walking stride, arm swing & gentle vertical bob (0s -> 1.15s) */
+.cp-walk-leg--far { transform-origin: 88px 164px; }
+.cp-walk-leg--near { transform-origin: 96px 164px; }
+.cp-walk-arm--far { transform-origin: 90px 98px; }
+.cp-walk-arm--near { transform-origin: 98px 98px; }
+
+.experience-stage.is-visible .cp-walk-leg--far {
+  animation: cpStrideFar 0.57s ease-in-out 2 forwards;
+}
+
+.experience-stage.is-visible .cp-walk-leg--near {
+  animation: cpStrideNear 0.57s ease-in-out 2 forwards;
+}
+
+.experience-stage.is-visible .cp-walk-arm--far {
+  animation: cpSwingFar 0.57s ease-in-out 2 forwards;
+}
+
+.experience-stage.is-visible .cp-walk-arm--near {
+  animation: cpSwingNear 0.57s ease-in-out 2 forwards;
+}
+
+.experience-stage.is-visible .cp-walk-upper {
+  animation: dsWalkBob 0.57s ease-in-out 2;
+}
+
+/* Phase 2: Pose B leans gently back (-3deg) against the card's right border (1.18s -> 1.5s) */
+.ds-leg--left { transform-origin: 78px 164px; }
+.ds-leg--right { transform-origin: 104px 164px; }
+.ds-upper { transform-origin: 74px 164px; }
+
+.experience-stage.is-visible .ds-leg--right {
+  animation: dsLegBraceRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+.experience-stage.is-visible .ds-upper {
+  animation: dsLeanOnCard 0.35s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+/* Phase 3 (1.5s+): Continuous working loop on Pose B */
+.ds-torso { transform-origin: 92px 164px; }
+.ds-head { transform-origin: 92px 72px; }
+.ds-arm--left { transform-origin: 62px 96px; }
+.ds-arm--right { transform-origin: 122px 96px; }
+.ds-eye { transform-origin: center; transform-box: fill-box; }
+
+.experience-stage.is-visible .ds-torso {
+  animation: dsBreathe 4.2s ease-in-out 1.5s infinite;
+}
+
+.experience-stage.is-visible .ds-head {
+  animation: dsHeadGlance 5.2s ease-in-out 1.6s infinite;
+}
+
+.experience-stage.is-visible .ds-eye {
+  animation: skillFeBlink 5.4s ease-in-out 2.1s infinite;
+}
+
+.experience-stage.is-visible .ds-arm--left {
+  animation: dsTypeLeft 0.54s ease-in-out 1.5s infinite alternate;
+}
+
+.experience-stage.is-visible .ds-arm--right {
+  animation: dsTypeRight 0.48s ease-in-out 1.66s infinite alternate;
+}
+
+.experience-stage.is-visible .ds-laptop-glow,
+.experience-stage.is-visible .ds-lid-glow {
+  animation: dsGlowPulse 2.8s ease-in-out 1.5s infinite;
+}
+
+.experience-stage.is-visible .ds-cursor {
+  animation: devCursorBlink 1s steps(1, end) infinite;
+}
+
+@keyframes charWalkTurnOut {
+  from { opacity: 1; transform: rotateY(0deg); }
+  to { opacity: 0; transform: rotateY(-90deg); }
+}
+
+@keyframes charFrontTurnIn {
+  from { opacity: 0; transform: rotateY(90deg); }
+  to { opacity: 1; transform: rotateY(0deg); }
+}
+
+@keyframes cpStrideFar {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(17deg); }
+  75% { transform: rotate(-16deg); }
+}
+
+@keyframes cpStrideNear {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-16deg); }
+  75% { transform: rotate(17deg); }
+}
+
+@keyframes cpSwingFar {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-13deg); }
+  75% { transform: rotate(13deg); }
+}
+
+@keyframes cpSwingNear {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(6deg); }
+  75% { transform: rotate(-5deg); }
+}
+
+@keyframes dsLegBraceRight {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-3.5deg); }
+}
+
+@keyframes dsWalkBob {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(-5px); }
+}
+
+@keyframes dsLeanOnCard {
+  from { transform: rotate(0deg) translateX(0); }
+  to { transform: rotate(-3deg) translateX(-4px); }
+}
+
+@keyframes dsBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.018); }
+}
+
+@keyframes dsHeadGlance {
+  0%, 34%, 100% { transform: rotate(0deg) translateY(0); }
+  46%, 68% { transform: rotate(3.2deg) translateY(2.4px); }
+  80% { transform: rotate(-1.5deg) translateY(-0.5px); }
+}
+
+@keyframes dsTypeLeft {
+  from { transform: rotate(0deg) translateY(0); }
+  to { transform: rotate(-2.5deg) translateY(-2.4px); }
+}
+
+@keyframes dsTypeRight {
+  from { transform: rotate(0deg) translateY(-1.8px); }
+  to { transform: rotate(2.5deg) translateY(0.8px); }
+}
+
+@keyframes dsGlowPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 
 .experience-card__period {
@@ -696,7 +1225,389 @@
   max-width: 68ch;
 }
 
-/* --- Projects Section (Single-Column Full-Width Stack) --- */
+/* --- Projects Section: Phase 1 (3D Circular Orbital Carousel) + Phase 2 (Full-Width Stack) --- */
+.projects-section {
+  overflow-x: clip;
+}
+
+.proj-orbital-wrap {
+  position: relative;
+  margin-bottom: clamp(3rem, 5.5vw, 4.75rem);
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.projects-section.stack-in-view .proj-orbital-wrap {
+  opacity: 0.72;
+  transform: translateY(-18px) scale(0.96);
+}
+
+.proj-orbital-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(275px, 34vw, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.proj-orbital-ring {
+  --orbit-radius: clamp(190px, 24vw, 290px);
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: projOrbitSpin 6.6s infinite;
+  will-change: transform;
+}
+
+/* Pause ring + counter-rotating cards + caption together cleanly on hover */
+.proj-orbital-wrap:hover .proj-orbital-ring,
+.proj-orbital-wrap:hover .proj-orbital-card,
+.proj-orbital-wrap:hover .proj-orbital-caption-item {
+  animation-play-state: paused;
+}
+
+/* 6.6s step-and-hold rhythm: ~1.2s spotlight hold + ~1.0s smooth eased spin per card */
+@keyframes projOrbitSpin {
+  0%, 18% {
+    transform: rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  33%, 51% {
+    transform: rotateY(-120deg);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  66%, 84% {
+    transform: rotateY(-240deg);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  100% {
+    transform: rotateY(-360deg);
+  }
+}
+
+.proj-orbital-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.proj-orbital-slot--1 {
+  transform: rotateY(0deg) translateZ(var(--orbit-radius));
+}
+
+.proj-orbital-slot--2 {
+  transform: rotateY(120deg) translateZ(var(--orbit-radius));
+}
+
+.proj-orbital-slot--3 {
+  transform: rotateY(240deg) translateZ(var(--orbit-radius));
+}
+
+.proj-orbital-card {
+  position: relative;
+  width: min(330px, 76vw);
+  height: clamp(205px, 26vw, 242px);
+  margin-left: calc(min(330px, 76vw) / -2);
+  margin-top: calc(clamp(205px, 26vw, 242px) / -2);
+  padding: 1.35rem 1.45rem;
+  border-radius: 24px;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.99) 0%, rgba(248, 249, 252, 0.96) 100%);
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 22px 48px rgba(17, 17, 17, 0.09),
+    0 6px 18px rgba(17, 17, 17, 0.045),
+    inset 0 1px 0 #ffffff;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.proj-orbital-card--slot-1 {
+  animation: projCounterSpin1 6.6s infinite;
+}
+
+.proj-orbital-card--slot-2 {
+  animation: projCounterSpin2 6.6s infinite;
+}
+
+.proj-orbital-card--slot-3 {
+  animation: projCounterSpin3 6.6s infinite;
+}
+
+/* Counter-rotate each card face + GPU-only scale & opacity for depth-of-field */
+@keyframes projCounterSpin1 {
+  0%, 18% {
+    transform: rotateY(0deg) scale(1.06);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  33%, 51% {
+    transform: rotateY(120deg) scale(0.86);
+    opacity: 0.58;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  66%, 84% {
+    transform: rotateY(240deg) scale(0.86);
+    opacity: 0.58;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  100% {
+    transform: rotateY(360deg) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes projCounterSpin2 {
+  0%, 18% {
+    transform: rotateY(-120deg) scale(0.86);
+    opacity: 0.58;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  33%, 51% {
+    transform: rotateY(0deg) scale(1.06);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  66%, 84% {
+    transform: rotateY(120deg) scale(0.86);
+    opacity: 0.58;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  100% {
+    transform: rotateY(240deg) scale(0.86);
+    opacity: 0.58;
+  }
+}
+
+@keyframes projCounterSpin3 {
+  0%, 18% {
+    transform: rotateY(-240deg) scale(0.86);
+    opacity: 0.58;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  33%, 51% {
+    transform: rotateY(-120deg) scale(0.86);
+    opacity: 0.58;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  66%, 84% {
+    transform: rotateY(0deg) scale(1.06);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  100% {
+    transform: rotateY(120deg) scale(0.86);
+    opacity: 0.58;
+  }
+}
+
+.proj-orbital-card:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 4px;
+}
+
+.proj-orbital-card--smart-environment:hover {
+  border-color: rgba(14, 165, 233, 0.45);
+  box-shadow:
+    0 28px 60px rgba(14, 165, 233, 0.2),
+    0 12px 30px rgba(17, 17, 17, 0.08),
+    inset 0 1px 0 #ffffff;
+}
+
+.proj-orbital-card--easy-ev:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow:
+    0 28px 60px rgba(245, 158, 11, 0.2),
+    0 12px 30px rgba(17, 17, 17, 0.08),
+    inset 0 1px 0 #ffffff;
+}
+
+.proj-orbital-card--acoustiguard-ai:hover {
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow:
+    0 28px 60px rgba(99, 102, 241, 0.22),
+    0 12px 30px rgba(17, 17, 17, 0.08),
+    inset 0 1px 0 #ffffff;
+}
+
+.proj-orbital-card__visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.44;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.proj-orbital-card__visual .proj-visual {
+  opacity: 1;
+}
+
+.proj-orbital-card__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.proj-orbital-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.proj-orbital-card__num {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.45rem;
+  color: rgba(17, 17, 17, 0.42);
+  line-height: 1;
+}
+
+.proj-orbital-card__eyebrow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5b6069;
+  text-align: right;
+}
+
+.proj-orbital-card__title {
+  margin: auto 0 0.65rem;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #111111;
+}
+
+.proj-orbital-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.proj-orbital-card__chip {
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #202328;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+/* Orbital caption & controls below the ring */
+.proj-orbital-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+.proj-orbital-caption-stack {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  width: 100%;
+}
+
+.proj-orbital-caption-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(6px);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.proj-orbital-caption-item--1 {
+  animation: projCaptionSlot1 6.6s ease-in-out infinite;
+}
+
+.proj-orbital-caption-item--2 {
+  animation: projCaptionSlot2 6.6s ease-in-out infinite;
+}
+
+.proj-orbital-caption-item--3 {
+  animation: projCaptionSlot3 6.6s ease-in-out infinite;
+}
+
+@keyframes projCaptionSlot1 {
+  0%, 18% { opacity: 1; transform: translateY(0); }
+  25%, 91% { opacity: 0; transform: translateY(-6px); }
+  97%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes projCaptionSlot2 {
+  0%, 26% { opacity: 0; transform: translateY(6px); }
+  33%, 51% { opacity: 1; transform: translateY(0); }
+  58%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes projCaptionSlot3 {
+  0%, 59% { opacity: 0; transform: translateY(6px); }
+  66%, 84% { opacity: 1; transform: translateY(0); }
+  91%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+.proj-orbital-caption__eyebrow {
+  margin: 0 0 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.proj-orbital-caption__title {
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+  font-weight: 400;
+  color: #111111;
+}
+
+@keyframes projCaptionFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.proj-orbital-cue {
+  margin: 0.15rem 0 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.44);
+}
+
+/* Phase 2 — Single-Column Full-Width Stack */
 .projects-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -706,6 +1617,7 @@
 .project-card {
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 96px;
   display: flex;
   flex-direction: column;
   padding: clamp(1.6rem, 2.6vw, 2.2rem);
@@ -718,22 +1630,22 @@
     0 14px 36px rgba(17, 17, 17, 0.045),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
   opacity: 0;
-  transform: translateY(32px);
+  transform: translateY(36px) scale(0.985);
   transition:
-    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.28s ease,
     box-shadow 0.28s ease;
   transition-delay: calc(var(--card-idx, 0) * 0.1s), calc(var(--card-idx, 0) * 0.1s), 0s, 0s;
   will-change: transform, opacity;
 }
 
-.projects-section.is-visible .project-card {
+.projects-grid.is-visible .project-card {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-.projects-section.is-visible .project-card:hover {
+.projects-grid.is-visible .project-card:hover {
   transform: translateY(-4px);
   border-color: rgba(17, 17, 17, 0.18);
   box-shadow:
@@ -1859,9 +2771,26 @@
     grid-template-columns: 1fr;
   }
 
+  .experience-stage {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
   .experience-card {
+    width: 100%;
+    max-width: none;
     grid-template-columns: 1fr;
     gap: 0.6rem;
+  }
+
+  .dev-svg-char {
+    flex: 0 0 auto;
+    width: 158px;
+    height: 250px;
+    margin-left: 0;
+    margin-bottom: 0;
+    margin-right: 0.25rem;
   }
 
   .projects-grid,
@@ -1902,14 +2831,72 @@
   .ev-roof-glow,
   .ag-elephant,
   .ag-node-led,
-  .ag-ripple {
+  .ag-ripple,
+  .skill-fe-arm,
+  .skill-fe-btn-cap,
+  .skill-fe-ripple,
+  .skill-fe-packet,
+  .skill-fe-antenna,
+  .skill-fe-eye,
+  .skill-fe-track,
+  .skill-be-dash,
+  .skill-be-gear,
+  .skill-be-packet,
+  .skill-be-ring,
+  .skill-db-track,
+  .skill-db-robot,
+  .skill-db-arm-right,
+  .skill-db-arm-left,
+  .skill-db-antenna,
+  .skill-db-eye,
+  .skill-db-packet-return,
+  .skill-db-row,
+  .char-walk-profile,
+  .char-front-lean,
+  .cp-walk-leg,
+  .cp-walk-arm,
+  .cp-walk-upper,
+  .ds-leg,
+  .ds-upper,
+  .ds-torso,
+  .ds-head,
+  .ds-eye,
+  .ds-arm,
+  .ds-laptop-glow,
+  .ds-lid-glow,
+  .ds-cursor {
     animation: none;
+  }
+
+  .experience-card,
+  .dev-svg-char {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .char-walk-profile {
+    opacity: 0;
+  }
+
+  .char-front-lean {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ds-upper {
+    transform: rotate(-3deg) translateX(-4px);
   }
 
   .proj-visual {
     opacity: 0.35;
   }
 
+  .skill-card,
+  .proj-orbital-wrap,
+  .proj-orbital-ring,
+  .proj-orbital-card,
+  .proj-orbital-caption,
   .project-card,
   .contact-card,
   .contact-stagger,
@@ -1918,6 +2905,37 @@
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none;
+  }
+
+  .proj-orbital-ring {
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .proj-orbital-slot {
+    position: static;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .proj-orbital-card {
+    margin: 0;
+    filter: none;
+  }
+
+  .proj-orbital-caption-item {
+    animation: none;
+    opacity: 0;
+    transform: none;
+  }
+
+  .proj-orbital-caption-item--1 {
+    opacity: 1;
   }
 
   .contact-card__spotlight {

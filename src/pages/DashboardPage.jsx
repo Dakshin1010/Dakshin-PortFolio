@@ -3,6 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProjectVisual, SmartEnvMiniVisual } from '../components/effects/ProjectCardVisuals';
+import {
+  FrontendRobotVisual,
+  BackendPipelineVisual,
+  DatabaseRackVisual,
+} from '../components/effects/SkillCardVisuals';
+import DeveloperFigure from '../components/effects/DeveloperFigure';
 import '../assets/styles/dashboard.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -174,17 +180,115 @@ const PROJECTS = [
   },
 ];
 
+const SKILL_CARD_META = {
+  'frontend-stack': { modifier: 'frontend', Visual: FrontendRobotVisual },
+  'backend-stack': { modifier: 'backend', Visual: BackendPipelineVisual },
+  'database-stack': { modifier: 'database', Visual: DatabaseRackVisual },
+};
+
 /**
- * ProjectsSection
- * Editorial showcase grid with staggered one-shot scroll reveal and a
- * full-width flagship card for AcoustiGuard AI.
+ * SkillsSection
+ * Editorial 3-card stack grid with reversible directional scroll transitions
+ * and a synchronized looping background story across all 3 cards.
  */
-function ProjectsSection() {
-  const sectionRef = useRef(null);
+function SkillsSection() {
+  const gridRef = useRef(null);
+  const [skillsVisible, setSkillsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return undefined;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setSkillsVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setSkillsVisible(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.15, rootMargin: '-40px 0px -40px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      id="skills"
+      className="editorial-section skills-section"
+      aria-labelledby="skills-heading"
+    >
+      <div className="section-header">
+        <p className="section-eyebrow">Capabilities &amp; Stack</p>
+        <h2 id="skills-heading" className="section-title">
+          Building production software <em>end to end.</em>
+        </h2>
+        <p className="section-lead">
+          Developing and maintaining full-stack web applications across the entire
+          lifecycle—from responsive React.js interfaces to Java Spring Boot and
+          Python REST APIs backed by PostgreSQL, MySQL, and Docker.
+        </p>
+      </div>
+
+      <div
+        ref={gridRef}
+        className={`skills-grid${skillsVisible ? ' is-visible' : ''}`}
+      >
+        {SKILL_GROUPS.map((group) => {
+          const { modifier, Visual } = SKILL_CARD_META[group.id];
+          return (
+            <article key={group.id} className={`skill-card skill-card--${modifier}`}>
+              <div className="skill-card__visual" aria-hidden="true">
+                <Visual />
+              </div>
+              <div className="skill-card__content">
+                <div className="skill-card__top">
+                  <span className={`halo-card__badge halo-card__badge--${group.tone}`} aria-hidden="true">
+                    {group.icon}
+                  </span>
+                  <h3 className="skill-card__title">{group.category}</h3>
+                </div>
+                <p className="skill-card__summary">{group.summary}</p>
+                <ul className="skill-chips" aria-label={`${group.category} technologies`}>
+                  {group.items.map((tech) => (
+                    <li key={tech} className="skill-chip">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+const PROJECT_TARGET_IDS = {
+  'smart-environment': 'project-smart-environment',
+  'easy-ev': 'project-easy-ev',
+  'acoustiguard-ai': 'project-acoustiguard',
+};
+
+/**
+ * ExperienceCard
+ * Static `.experience-stage` wrapper observed by IntersectionObserver (reversible).
+ * Card glides in from the left while the developer figure walks in from the right,
+ * leans against the card's right border, and works on an open laptop.
+ */
+function ExperienceCard({ item }) {
+  const stageRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const el = sectionRef.current;
+    const el = stageRef.current;
     if (!el) return undefined;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -195,12 +299,11 @@ function ProjectsSection() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
+        entries.forEach((entry) => {
+          setIsVisible(entry.isIntersecting);
+        });
       },
-      { threshold: 0.14 }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
@@ -208,10 +311,106 @@ function ProjectsSection() {
   }, []);
 
   return (
+    <div
+      ref={stageRef}
+      className={`experience-stage${isVisible ? ' is-visible' : ''}`}
+    >
+      <article className="experience-card">
+        <span className="experience-card__period">{item.period}</span>
+        <div className="experience-card__body">
+          <h3 className="experience-card__role">{item.role}</h3>
+          <p className="experience-card__company">{item.company}</p>
+          <p className="experience-card__desc">{item.description}</p>
+          <ul className="skill-chips" aria-label="Focus areas">
+            {item.highlights.map((tag) => (
+              <li key={tag} className="skill-chip">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+      <DeveloperFigure />
+    </div>
+  );
+}
+
+/**
+ * ProjectsSection
+ * Two-phase editorial showcase:
+ *   Phase 1 — Pure CSS 60fps 3D orbital carousel (12s linear loop, pauses on hover, click to jump)
+ *   Phase 2 — Single-column full-width vertical stack with all live animations intact
+ */
+function ProjectsSection() {
+  const sectionRef = useRef(null);
+  const stackRef = useRef(null);
+
+  const [isVisible, setIsVisible] = useState(false);
+  const [stackVisible, setStackVisible] = useState(false);
+
+  // Phase 1 visibility (activates section & live SVG animations)
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setIsVisible(true);
+      setStackVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Phase 2 stack visibility (smooth handoff as user scrolls down below carousel)
+  useEffect(() => {
+    const el = stackRef.current;
+    if (!el) return undefined;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setStackVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setStackVisible(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleCardClick = (projectId) => {
+    const targetId = PROJECT_TARGET_IDS[projectId];
+    const targetEl = targetId ? document.getElementById(targetId) : null;
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
     <section
       id="projects"
       ref={sectionRef}
-      className={`editorial-section projects-section${isVisible ? ' is-visible' : ''}`}
+      className={`editorial-section projects-section${isVisible ? ' is-visible' : ''}${stackVisible ? ' stack-in-view' : ''}`}
       aria-labelledby="projects-heading"
     >
       <div className="section-header">
@@ -224,10 +423,78 @@ function ProjectsSection() {
         </p>
       </div>
 
-      <div className="projects-grid">
+      {/* Phase 1 — Pure CSS 60fps 3D Globe-Like Orbital Carousel */}
+      <div
+        className="proj-orbital-wrap"
+        aria-roledescription="carousel"
+        aria-label="Featured projects orbital showcase"
+      >
+        <div className="proj-orbital-stage">
+          <div className="proj-orbital-ring">
+            {PROJECTS.map((project, idx) => (
+              <div
+                key={project.id}
+                className={`proj-orbital-slot proj-orbital-slot--${idx + 1}`}
+              >
+                <button
+                  type="button"
+                  className={`proj-orbital-card proj-orbital-card--${project.id} proj-orbital-card--slot-${idx + 1}`}
+                  onClick={() => handleCardClick(project.id)}
+                  aria-label={`Jump to ${project.title} (${project.number})`}
+                >
+                  <div className="proj-orbital-card__visual" aria-hidden="true">
+                    <ProjectVisual projectId={project.id} />
+                  </div>
+                  <div className="proj-orbital-card__body">
+                    <div className="proj-orbital-card__meta">
+                      <span className="proj-orbital-card__num">{project.number}</span>
+                      <span className="proj-orbital-card__eyebrow">{project.eyebrow}</span>
+                    </div>
+                    <h3 className="proj-orbital-card__title">{project.title}</h3>
+                    <div className="proj-orbital-card__chips">
+                      {project.tags.slice(0, 3).map((tag) => (
+                        <span key={tag} className="proj-orbital-card__chip">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="proj-orbital-footer">
+          <div className="proj-orbital-caption-stack" aria-live="off">
+            {PROJECTS.map((project, idx) => (
+              <div
+                key={project.id}
+                className={`proj-orbital-caption-item proj-orbital-caption-item--${idx + 1}`}
+              >
+                <p className="proj-orbital-caption__eyebrow">
+                  {project.number} &mdash; {project.eyebrow}
+                </p>
+                <h3 className="proj-orbital-caption__title">{project.title}</h3>
+              </div>
+            ))}
+          </div>
+
+          <p className="proj-orbital-cue">
+            Hover to pause &middot; Click any card to jump to details <span aria-hidden="true">&darr;</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Phase 2 — Single-Column Full-Width Vertical Project Stack */}
+      <div
+        ref={stackRef}
+        className={`projects-grid${stackVisible ? ' is-visible' : ''}`}
+      >
         {PROJECTS.map((project, idx) => (
           <article
             key={project.id}
+            id={PROJECT_TARGET_IDS[project.id]}
             className={`project-card${project.featured ? ' project-card--featured' : ''}`}
             style={{ '--card-idx': idx }}
           >
@@ -796,39 +1063,7 @@ function DashboardPage() {
         </section>
 
         {/* --- Section 2: Skills --- */}
-        <section id="skills" className="editorial-section skills-section" aria-labelledby="skills-heading">
-          <div className="section-header">
-            <p className="section-eyebrow">Capabilities &amp; Stack</p>
-            <h2 id="skills-heading" className="section-title">
-              Tools crafted for <em>modern</em> engineering.
-            </h2>
-            <p className="section-lead">
-              A balanced full-stack toolkit spanning responsive interfaces, scalable APIs,
-              data systems, and high-FPS motion design.
-            </p>
-          </div>
-
-          <div className="skills-grid">
-            {SKILL_GROUPS.map((group) => (
-              <article key={group.id} className="skill-card">
-                <div className="skill-card__top">
-                  <span className={`halo-card__badge halo-card__badge--${group.tone}`} aria-hidden="true">
-                    {group.icon}
-                  </span>
-                  <h3 className="skill-card__title">{group.category}</h3>
-                </div>
-                <p className="skill-card__summary">{group.summary}</p>
-                <ul className="skill-chips" aria-label={`${group.category} technologies`}>
-                  {group.items.map((tech) => (
-                    <li key={tech} className="skill-chip">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+        <SkillsSection />
 
         {/* --- Section 3: Experience --- */}
         <section id="experience" className="editorial-section experience-section" aria-labelledby="experience-heading">
@@ -838,27 +1073,14 @@ function DashboardPage() {
               Selected <em>experience.</em>
             </h2>
             <p className="section-lead">
-              Hands-on building across product interfaces, full-stack architecture, and web applications.
+              Building production software across frontend interfaces, backend APIs, and
+              containerized database systems.
             </p>
           </div>
 
           <div className="experience-list">
             {EXPERIENCE_ITEMS.map((item) => (
-              <article key={item.role} className="experience-card">
-                <span className="experience-card__period">{item.period}</span>
-                <div className="experience-card__body">
-                  <h3 className="experience-card__role">{item.role}</h3>
-                  <p className="experience-card__company">{item.company}</p>
-                  <p className="experience-card__desc">{item.description}</p>
-                  <ul className="skill-chips" aria-label="Focus areas">
-                    {item.highlights.map((tag) => (
-                      <li key={tag} className="skill-chip">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+              <ExperienceCard key={item.role} item={item} />
             ))}
           </div>
         </section>
