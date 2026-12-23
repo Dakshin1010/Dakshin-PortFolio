@@ -1,142 +1,620 @@
-.landing-hero {
+.pipeline-landing {
   position: relative;
   width: 100vw;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background-color: #050608;
+  background: radial-gradient(
+    ellipse 88% 72% at 50% 62%,
+    #0a0f1f 0%,
+    #070a14 52%,
+    #05070d 100%
+  );
   user-select: none;
 }
 
-/* Watermark-free photorealistic dark basalt rock wall background */
-.hero-bg-image {
+/* Faint technical square grid background */
+.tech-grid-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: #050608;
-  background-image: url('/images/basalt-hero-bg.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(125, 168, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 168, 255, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 54%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 54%, #000 35%, transparent 100%);
 }
 
-/* Dynamic shadow darkening centered over the lantern & warm rock pool during OFF blinks */
-.lantern-flicker-mask {
+/* Subtle (+) crosshair markers at technical grid intersections */
+.tech-crosshairs {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 28% 36% at 50% 47%,
-    rgba(4, 5, 7, 0.94) 0%,
-    rgba(4, 5, 7, 0.78) 38%,
-    rgba(4, 5, 7, 0.25) 72%,
-    rgba(4, 5, 7, 0) 100%
-  );
-  opacity: 0.85;
-  will-change: opacity;
 }
 
-/* Warm amber light-falloff surge centered over the lantern during ON bursts */
-.lantern-flicker-halo {
+.tech-plus {
   position: absolute;
-  left: 50%;
-  top: 47%;
-  width: min(46vw, 560px);
-  height: min(46vw, 560px);
-  border-radius: 50%;
+  width: 13px;
+  height: 13px;
   transform: translate(-50%, -50%);
-  z-index: 3;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(255, 224, 152, 0.36) 0%,
-    rgba(255, 178, 72, 0.16) 28%,
-    rgba(196, 118, 34, 0.05) 56%,
-    rgba(0, 0, 0, 0) 76%
-  );
-  mix-blend-mode: screen;
-  filter: blur(8px);
-  opacity: 0;
-  will-change: opacity, transform;
+  opacity: 0.28;
 }
 
-/* Live articulated aggressive dark spider canvas */
-.crawling-spider-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  z-index: 6;
-  pointer-events: none;
-}
-
-/* Accessible clickable hotspot aligned directly over the bottom spiderweb button */
-.web-enter-hotspot {
+.tech-plus::before,
+.tech-plus::after {
+  content: '';
   position: absolute;
+  background-color: #a5c4ff;
+}
+
+.tech-plus::before {
   left: 50%;
-  bottom: 4%;
+  top: 0;
+  width: 1px;
+  height: 100%;
   transform: translateX(-50%);
-  z-index: 10;
-  width: clamp(210px, 24vw, 310px);
-  height: clamp(110px, 22vh, 170px);
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
+}
+
+.tech-plus::after {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.tech-plus--1 { left: 8%; top: 10%; }
+.tech-plus--2 { left: 32%; top: 10%; }
+.tech-plus--3 { left: 50%; top: 10%; }
+.tech-plus--4 { left: 68%; top: 10%; }
+.tech-plus--5 { left: 92%; top: 10%; }
+.tech-plus--6 { left: 10%; top: 44%; }
+.tech-plus--7 { left: 90%; top: 44%; }
+.tech-plus--8 { left: 26%; top: 56%; }
+.tech-plus--9 { left: 74%; top: 56%; }
+.tech-plus--10 { left: 50%; top: 30%; opacity: 0.14; }
+
+/* --- Live Rotating Concentric Orbital Rings & Aurora Glow (z-index: 2) --- */
+.orbital-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.web-enter-hotspot__glow {
-  width: 100%;
-  height: 100%;
+.orbital-aurora {
+  position: absolute;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 232, 184, 0.24) 0%,
-    rgba(255, 214, 146, 0.08) 46%,
-    rgba(0, 0, 0, 0) 74%
-  );
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(88px);
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
-.web-enter-hotspot:hover .web-enter-hotspot__glow,
-.web-enter-hotspot:focus-visible .web-enter-hotspot__glow {
-  opacity: 1;
-  transform: scale(1.08);
+.orbital-aurora--cyan {
+  left: 34%;
+  top: 24%;
+  width: clamp(260px, 34vw, 480px);
+  height: clamp(220px, 30vw, 400px);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(56, 189, 248, 0) 70%);
+  transform: translate(-50%, -50%);
+  animation: auroraBreathe 9s ease-in-out infinite;
 }
 
-.web-enter-hotspot:focus-visible {
-  outline: 1.5px solid rgba(255, 232, 184, 0.65);
-  outline-offset: 2px;
+.orbital-aurora--violet {
+  left: 66%;
+  top: 30%;
+  width: clamp(280px, 36vw, 520px);
+  height: clamp(240px, 32vw, 420px);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.24) 0%, rgba(139, 92, 246, 0) 70%);
+  transform: translate(-50%, -50%);
+  animation: auroraBreathe 10.5s ease-in-out infinite -3s;
 }
 
-/* Smooth fade veil into /dashboard */
-.hero-exit-veil {
+.orbital-svg {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 860px);
+  height: auto;
+  overflow: visible;
+}
+
+.orb-spin {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+  will-change: transform;
+}
+
+.orb-spin--cw-slow {
+  animation: orbRotate 48s linear infinite;
+}
+
+.orb-spin--ccw-med {
+  animation: orbRotate 32s linear infinite reverse;
+}
+
+.orb-spin--cw-fast {
+  animation: orbRotate 24s linear infinite;
+}
+
+@keyframes orbRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes auroraBreathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+/* Subtle low-opacity floating geometric wireframe prisms around outer ring edges */
+.wire-prism {
+  position: absolute;
+  width: clamp(32px, 4.2vw, 54px);
+  height: clamp(32px, 4.2vw, 54px);
+  opacity: 0.68;
+  will-change: transform;
+}
+
+.wire-prism--tl {
+  left: 16%;
+  top: 16%;
+  animation: prismFloat 7.2s ease-in-out infinite;
+}
+
+.wire-prism--tr {
+  right: 16%;
+  top: 18%;
+  animation: prismFloat 8.1s ease-in-out infinite -2.1s;
+}
+
+.wire-prism--bl {
+  left: 20%;
+  top: 44%;
+  animation: prismFloat 6.8s ease-in-out infinite -1.2s;
+}
+
+.wire-prism--br {
+  right: 20%;
+  top: 43%;
+  animation: prismFloat 7.6s ease-in-out infinite -3.4s;
+}
+
+@keyframes prismFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+.pipeline-landing.is-exiting .orbital-backdrop {
+  opacity: 0;
+  transform: scale(1.1);
+}
+
+/* Clean open typography & single button centered above the isometric pipeline */
+.pipeline-hero-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-top: clamp(18vh, 24vh, 27vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.35rem, 2.8vh, 2.1rem);
+  text-align: center;
+  transition: opacity 0.4s ease, transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pipeline-title {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(3rem, 7.2vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 28px rgba(56, 189, 248, 0.42),
+    0 0 64px rgba(139, 92, 246, 0.34),
+    0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* Single pill-shaped CTA with glowing cyan-to-violet gradient border */
+.pipeline-enter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.76rem, 1.15vw, 0.96rem) clamp(1.95rem, 2.6vw, 2.55rem);
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #f4f8ff;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  padding-left: calc(clamp(1.95rem, 2.6vw, 2.55rem) + 0.14em);
+  text-transform: uppercase;
+  cursor: pointer;
+  isolation: isolate;
+  box-shadow:
+    0 0 22px rgba(0, 245, 255, 0.24),
+    0 0 32px rgba(139, 92, 246, 0.22),
+    0 10px 28px rgba(0, 0, 0, 0.55);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.pipeline-enter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.8px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00f5ff 0%, #38bdf8 48%, #8b5cf6 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+.pipeline-enter-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1.8px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 28, 48, 0.72) 0%,
+    rgba(14, 20, 42, 0.8) 50%,
+    rgba(28, 20, 56, 0.72) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: -2;
+  transition: background 0.28s ease;
+}
+
+.pipeline-enter-btn:hover {
+  transform: translateY(-2px) scale(1.045);
+  box-shadow:
+    0 0 32px rgba(0, 245, 255, 0.48),
+    0 0 46px rgba(139, 92, 246, 0.42),
+    0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.pipeline-enter-btn:hover::after {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 48, 72, 0.82) 0%,
+    rgba(22, 30, 62, 0.86) 50%,
+    rgba(46, 30, 86, 0.82) 100%
+  );
+}
+
+.pipeline-enter-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pipeline-enter-btn:focus-visible {
+  outline: 2px solid #00f5ff;
+  outline-offset: 4px;
+}
+
+/* Wide bottom 3D isometric glassmorphic pipeline container */
+.iso-pipeline-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 100%;
+  height: clamp(220px, 44vh, 440px);
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: opacity 0.46s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iso-pipeline-svg {
+  width: 100%;
+  max-width: 1680px;
+  height: 100%;
+  display: block;
+}
+
+/* Continuous staggered light pulses traveling across every trace & glass pipe */
+.pipe-pulse {
+  stroke-dasharray: 42 290;
+  stroke-dashoffset: 332;
+  animation: pipeFlow 3.4s linear infinite;
+}
+
+.pipe-pulse--a {
+  stroke-dasharray: 44 260;
+  stroke-dashoffset: 304;
+  animation-duration: 2.9s;
+  animation-delay: -0.3s;
+}
+
+.pipe-pulse--b {
+  stroke-dasharray: 34 240;
+  stroke-dashoffset: 274;
+  animation-duration: 3.7s;
+  animation-delay: -1.6s;
+}
+
+.pipe-pulse--c {
+  stroke-dasharray: 28 190;
+  stroke-dashoffset: 218;
+  animation-duration: 4.1s;
+  animation-delay: -0.9s;
+}
+
+.pipe-pulse--d {
+  stroke-dasharray: 44 260;
+  stroke-dashoffset: 304;
+  animation-duration: 3.1s;
+  animation-delay: -1.9s;
+}
+
+.pipe-pulse--e {
+  stroke-dasharray: 34 240;
+  stroke-dashoffset: 274;
+  animation-duration: 3.8s;
+  animation-delay: -0.6s;
+}
+
+.pipe-pulse--f {
+  stroke-dasharray: 28 190;
+  stroke-dashoffset: 218;
+  animation-duration: 4.3s;
+  animation-delay: -2.1s;
+}
+
+.pipe-pulse--fan {
+  stroke-dasharray: 24 110;
+  stroke-dashoffset: 134;
+  animation-duration: 2.2s;
+  animation-delay: -0.4s;
+}
+
+.pipe-pulse--fan2 {
+  stroke-dasharray: 22 110;
+  stroke-dashoffset: 132;
+  animation-duration: 2.6s;
+  animation-delay: -1.2s;
+}
+
+.pipe-pulse--conduit-l {
+  stroke-dasharray: 54 220;
+  stroke-dashoffset: 274;
+  animation-duration: 2.4s;
+  animation-delay: -0.2s;
+}
+
+.pipe-pulse--conduit-r {
+  stroke-dasharray: 54 220;
+  stroke-dashoffset: 274;
+  animation-duration: 2.4s;
+  animation-delay: -1.4s;
+}
+
+.pipe-pulse--return-l {
+  stroke-dasharray: 32 280;
+  stroke-dashoffset: 312;
+  animation-duration: 4.4s;
+  animation-direction: reverse;
+  animation-delay: -0.8s;
+}
+
+.pipe-pulse--return-r {
+  stroke-dasharray: 32 280;
+  stroke-dashoffset: 312;
+  animation-duration: 4.4s;
+  animation-direction: reverse;
+  animation-delay: -2.2s;
+}
+
+.pipe-pulse--arch-l {
+  stroke-dasharray: 42 160;
+  stroke-dashoffset: 202;
+  animation-duration: 2.2s;
+  animation-delay: -0.75s;
+}
+
+.pipe-pulse--arch-r {
+  stroke-dasharray: 42 160;
+  stroke-dashoffset: 202;
+  animation-duration: 2.2s;
+  animation-delay: -1.55s;
+}
+
+@keyframes pipeFlow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- Reactive Node & Top-Slab Activation Ripple Wave (synced 4.8s L -> R cycle) --- */
+.iso-node,
+.iso-slab-top,
+.iso-node__floor-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.iso-slab-top {
+  animation: slabTopLift 4.8s ease-in-out infinite;
+}
+
+.iso-node__floor-glow {
+  animation: nodeGlowRipple 4.8s ease-in-out infinite;
+}
+
+.iso-wave--0 { animation: nodePulse 4.8s ease-in-out infinite; animation-delay: 0s; }
+.iso-wave--1 .iso-slab-top,
+.iso-wave--1 .iso-node__floor-glow { animation-delay: 0.72s; }
+.iso-wave--2 .iso-slab-top,
+.iso-wave--2 .iso-node__floor-glow,
+.iso-wave--2 { animation-delay: 1.48s; }
+.iso-wave--3 .iso-slab-top,
+.iso-wave--3 .iso-node__floor-glow { animation-delay: 2.28s; }
+.iso-wave--4 .iso-slab-top,
+.iso-wave--4 .iso-node__floor-glow,
+.iso-wave--4 { animation-delay: 3.1s; }
+.iso-wave--5 .iso-slab-top,
+.iso-wave--5 .iso-node__floor-glow { animation-delay: 3.85s; }
+.iso-wave--6 { animation: nodePulse 4.8s ease-in-out infinite; animation-delay: 4.35s; }
+
+@keyframes slabTopLift {
+  0%, 100%, 24% {
+    transform: translateY(0px);
+    filter: brightness(1);
+  }
+  10% {
+    transform: translateY(-3px);
+    filter: brightness(1.42);
+  }
+}
+
+@keyframes nodeGlowRipple {
+  0%, 100%, 26% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes nodePulse {
+  0%, 100%, 22% {
+    filter: brightness(0.96);
+  }
+  9% {
+    filter: brightness(1.32);
+  }
+}
+
+/* Rising telemetry sparks above database stacks */
+.iso-particle {
+  opacity: 0.7;
+  animation: particleRise 3.6s ease-in-out infinite;
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
+/* Smooth fade exit into /dashboard */
+.pipeline-exit-veil {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background-color: #050507;
+  background: radial-gradient(circle at 50% 50%, #0d1630 0%, #05070d 75%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-exit-veil.is-active {
+.pipeline-landing.is-exiting .pipeline-hero-content {
+  opacity: 0;
+  transform: translateY(-14px) scale(1.03);
+}
+
+.pipeline-landing.is-exiting .iso-pipeline-wrap {
+  opacity: 0;
+  transform: translateY(20px) scale(1.04);
+}
+
+.pipeline-landing.is-exiting .pipeline-exit-veil {
   opacity: 1;
 }
 
-@media (max-width: 640px) {
-  .web-enter-hotspot {
-    width: 68vw;
-    height: 18vh;
-    bottom: 2%;
+@media (max-width: 768px) {
+  .pipeline-hero-content {
+    padding-top: 22vh;
+  }
+
+  .iso-pipeline-wrap {
+    height: 36vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .pipeline-title {
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
+  }
+
+  .pipeline-enter-btn {
+    padding: 0.72rem 1.7rem;
+    padding-left: calc(1.7rem + 0.12em);
+  }
+
+  .iso-pipeline-wrap {
+    height: 32vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe-pulse,
+  .iso-slab-top,
+  .iso-node__floor-glow,
+  .iso-wave--0,
+  .iso-wave--6,
+  .iso-particle,
+  .iso-packet,
+  .orb-spin,
+  .orbital-aurora,
+  .wire-prism {
+    animation: none;
+  }
+  .pipe-pulse,
+  .iso-packet {
+    display: none;
+  }
+  .iso-slab-top,
+  .iso-node__floor-glow,
+  .iso-wave--0,
+  .iso-wave--6 {
+    display: inline;
   }
 }
