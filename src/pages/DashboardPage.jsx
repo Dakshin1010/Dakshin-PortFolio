@@ -638,7 +638,7 @@ function ProjectsSection() {
 }
 
 const CONTACT_GMAIL_URL =
-  'https://mail.google.com/mail/?view=cm&fs=1&to=dakshinr1010@gmail.com&su=Opportunity%20for%20Dakshin%20R&body=Hi%20Dakshin,%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20would%20love%20to%20connect%20regarding%20';
+  'https://mail.google.com/mail/?view=cm&fs=1&to=dakshinravi.r@gmail.com&su=Opportunity%20for%20Dakshin%20R&body=Hi%20Dakshin,%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20would%20love%20to%20connect%20regarding%20';
 
 /**
  * ContactSection
@@ -826,7 +826,7 @@ function ContactSection({ onBackToTop }) {
                 rel="noopener noreferrer"
                 className="contact-row__value contact-row__email-link"
               >
-                dakshinr1010@gmail.com
+                dakshinravi.r@gmail.com
               </a>
               <div className="contact-row__actions">
                 <span
@@ -838,8 +838,8 @@ function ContactSection({ onBackToTop }) {
                 <button
                   type="button"
                   className={`contact-copy-btn${copiedField === 'email' ? ' is-copied' : ''}`}
-                  onClick={() => handleCopy('dakshinr1010@gmail.com', 'email')}
-                  aria-label="Copy email address dakshinr1010@gmail.com"
+                  onClick={() => handleCopy('dakshinravi.r@gmail.com', 'email')}
+                  aria-label="Copy email address dakshinravi.r@gmail.com"
                   title={copiedField === 'email' ? 'Copied!' : 'Copy email'}
                 >
                   {copiedField === 'email' ? (
