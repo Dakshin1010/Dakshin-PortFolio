@@ -131,27 +131,27 @@ export function EasyEvVisual() {
           {/* Car body silhouette */}
           <path
             d="M12 32 L17 20 Q22 14 34 13 L50 9 Q69 7 86 13 L104 19 Q118 22 120 29 L120 34 H12 Z"
-            fill="rgba(20, 20, 24, 0.18)"
-            stroke="rgba(20, 20, 24, 0.36)"
-            strokeWidth="1.25"
+            fill="rgba(30, 41, 59, 0.34)"
+            stroke="rgba(15, 23, 42, 0.62)"
+            strokeWidth="1.5"
           />
           {/* Window strip */}
           <path
             d="M36 14 L50 11 Q66 9.5 82 14 L91 18 H32 Z"
-            fill="rgba(249, 249, 247, 0.6)"
+            fill="rgba(249, 249, 247, 0.78)"
           />
           {/* Rooftop solar panel */}
           <path
             d="M46 8.5 L80 9.5 L78 13 L45 12 Z"
-            fill="rgba(245, 158, 11, 0.5)"
-            stroke="rgba(217, 119, 6, 0.68)"
-            strokeWidth="1"
+            fill="rgba(245, 158, 11, 0.72)"
+            stroke="rgba(180, 83, 9, 0.85)"
+            strokeWidth="1.15"
           />
           {/* Wheels */}
-          <circle cx="34" cy="35" r="7.5" fill="rgba(20, 20, 24, 0.28)" stroke="rgba(20, 20, 24, 0.44)" strokeWidth="1.25" />
-          <circle cx="34" cy="35" r="3" fill="rgba(249, 249, 247, 0.78)" />
-          <circle cx="98" cy="35" r="7.5" fill="rgba(20, 20, 24, 0.28)" stroke="rgba(20, 20, 24, 0.44)" strokeWidth="1.25" />
-          <circle cx="98" cy="35" r="3" fill="rgba(249, 249, 247, 0.78)" />
+          <circle cx="34" cy="35" r="7.5" fill="rgba(15, 23, 42, 0.56)" stroke="rgba(15, 23, 42, 0.68)" strokeWidth="1.4" />
+          <circle cx="34" cy="35" r="3" fill="rgba(249, 249, 247, 0.88)" />
+          <circle cx="98" cy="35" r="7.5" fill="rgba(15, 23, 42, 0.56)" stroke="rgba(15, 23, 42, 0.68)" strokeWidth="1.4" />
+          <circle cx="98" cy="35" r="3" fill="rgba(249, 249, 247, 0.88)" />
         </svg>
       </div>
     </div>
@@ -168,26 +168,26 @@ export function AcoustiGuardVisual() {
         preserveAspectRatio="xMaxYMax slice"
       >
         {/* Subtle ground horizon */}
-        <line x1="0" y1="138" x2="920" y2="138" stroke="rgba(17, 17, 17, 0.1)" strokeWidth="1.2" />
+        <line x1="0" y1="138" x2="920" y2="138" stroke="rgba(15, 23, 42, 0.28)" strokeWidth="1.5" />
 
         {/* Forest boundary fence line on the right */}
-        <g stroke="rgba(17, 17, 17, 0.16)" strokeWidth="1.6" strokeLinecap="round">
+        <g stroke="rgba(15, 23, 42, 0.38)" strokeWidth="1.8" strokeLinecap="round">
           <line x1="650" y1="138" x2="650" y2="92" />
           <line x1="710" y1="138" x2="710" y2="92" />
           <line x1="770" y1="138" x2="770" y2="92" />
           <line x1="830" y1="138" x2="830" y2="92" />
           <line x1="890" y1="138" x2="890" y2="92" />
-          <line x1="642" y1="104" x2="905" y2="104" strokeWidth="1.1" />
-          <line x1="642" y1="120" x2="905" y2="120" strokeWidth="1.1" />
+          <line x1="642" y1="104" x2="905" y2="104" strokeWidth="1.3" />
+          <line x1="642" y1="120" x2="905" y2="120" strokeWidth="1.3" />
         </g>
 
         {/* Edge-AI sensor pole mounted at the boundary */}
         <g>
-          <line x1="680" y1="138" x2="680" y2="54" stroke="rgba(17, 17, 17, 0.28)" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="680" y1="138" x2="680" y2="54" stroke="rgba(15, 23, 42, 0.56)" strokeWidth="2.6" strokeLinecap="round" />
           {/* Solar cap */}
-          <rect x="668" y="47" width="24" height="5" rx="1.5" fill="rgba(20, 20, 24, 0.26)" />
+          <rect x="668" y="47" width="24" height="5" rx="1.5" fill="rgba(15, 23, 42, 0.58)" />
           {/* Sensor node head */}
-          <circle cx="680" cy="60" r="4.5" fill="rgba(14, 165, 233, 0.55)" className="ag-node-led" />
+          <circle cx="680" cy="60" r="4.5" fill="rgba(2, 132, 199, 0.82)" className="ag-node-led" />
 
           {/* Radiating acoustic deterrent soundwave ripples */}
           <circle cx="680" cy="60" r="10" className="ag-ripple ag-ripple--1" />
@@ -197,30 +197,30 @@ export function AcoustiGuardVisual() {
 
         {/* Minimalist wild elephant silhouette subtly stepping closer to fence */}
         <g className="ag-elephant">
-          <g fill="rgba(20, 20, 24, 0.14)">
+          <g fill="rgba(30, 41, 59, 0.48)">
             {/* Body */}
             <ellipse cx="536" cy="103" rx="28" ry="18" />
             {/* Head */}
             <circle cx="566" cy="94" r="12.5" />
             {/* Ear */}
-            <ellipse cx="558" cy="94" rx="7.5" ry="10.5" fill="rgba(20, 20, 24, 0.1)" />
+            <ellipse cx="558" cy="94" rx="7.5" ry="10.5" fill="rgba(30, 41, 59, 0.36)" />
             {/* Trunk */}
             <path
               d="M576 96 Q586 102 584 118 Q583 125 577 125"
-              stroke="rgba(20, 20, 24, 0.16)"
+              stroke="rgba(30, 41, 59, 0.54)"
               strokeWidth="5.2"
               strokeLinecap="round"
               fill="none"
             />
             {/* Tusk */}
-            <path d="M574 102 Q582 106 588 103" stroke="rgba(249, 249, 247, 0.65)" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+            <path d="M574 102 Q582 106 588 103" stroke="rgba(249, 249, 247, 0.88)" strokeWidth="1.8" strokeLinecap="round" fill="none" />
             {/* Legs */}
             <rect x="516" y="114" width="8.5" height="24" rx="3.5" />
             <rect x="530" y="116" width="8" height="22" rx="3.5" />
             <rect x="546" y="114" width="8.5" height="24" rx="3.5" />
             <rect x="557" y="116" width="7.5" height="22" rx="3.5" />
             {/* Tail */}
-            <path d="M509 102 Q502 108 504 118" stroke="rgba(20, 20, 24, 0.15)" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+            <path d="M509 102 Q502 108 504 118" stroke="rgba(30, 41, 59, 0.5)" strokeWidth="2.2" strokeLinecap="round" fill="none" />
           </g>
         </g>
       </svg>
@@ -323,6 +323,273 @@ export function SmartEnvMiniVisual({ kind }) {
     );
   }
 
+  return null;
+}
+
+export function OrbitalSmartEnvVisual() {
+  return (
+    <div className="orb-vis orb-vis--smart-env" aria-hidden="true">
+      {/* Scene 1 (0s–2s): Rain droplets & soft puddle ripples */}
+      <svg
+        className="orb-env-scene orb-env-scene--rain"
+        viewBox="0 0 220 140"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <g className="orb-rain-drops" stroke="#0284c7" strokeWidth="2.4" strokeLinecap="round">
+          <line x1="58" y1="14" x2="50" y2="38" className="orb-drop orb-drop--1" />
+          <line x1="92" y1="6" x2="84" y2="30" className="orb-drop orb-drop--2" />
+          <line x1="126" y1="18" x2="118" y2="42" className="orb-drop orb-drop--3" />
+          <line x1="158" y1="8" x2="150" y2="32" className="orb-drop orb-drop--4" />
+          <line x1="188" y1="22" x2="180" y2="46" className="orb-drop orb-drop--5" />
+          <line x1="74" y1="36" x2="66" y2="58" className="orb-drop orb-drop--6" />
+          <line x1="142" y1="38" x2="134" y2="60" className="orb-drop orb-drop--7" />
+        </g>
+        {/* Puddle ripples */}
+        <g stroke="#0369a1" strokeWidth="1.8" fill="none">
+          <ellipse cx="78" cy="108" rx="22" ry="6" className="orb-puddle orb-puddle--1" />
+          <ellipse cx="148" cy="112" rx="26" ry="7" className="orb-puddle orb-puddle--2" />
+          <ellipse cx="114" cy="120" rx="18" ry="5" className="orb-puddle orb-puddle--3" />
+        </g>
+      </svg>
+
+      {/* Scene 2 (2s–4s): Power / current passing */}
+      <svg
+        className="orb-env-scene orb-env-scene--power"
+        viewBox="0 0 220 140"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        {/* Subtle base wire */}
+        <path
+          d="M16 86 H68 L84 58 L104 104 L122 66 L136 86 H208"
+          stroke="rgba(2, 132, 199, 0.34)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Animated dashed current line */}
+        <path
+          d="M16 86 H68 L84 58 L104 104 L122 66 L136 86 H208"
+          stroke="#f59e0b"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray="16 14"
+          className="orb-current-flow"
+        />
+        {/* Glowing amber/blue electric bolt */}
+        <path
+          d="M150 18 L128 54 H144 L137 82 L166 44 H149 L150 18 Z"
+          fill="rgba(245, 158, 11, 0.65)"
+          stroke="#0284c7"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+          className="orb-bolt-pulse"
+        />
+      </svg>
+
+      {/* Scene 3 (4s–6s): Pollution / smoke rising from exhaust chimney */}
+      <svg
+        className="orb-env-scene orb-env-scene--smoke"
+        viewBox="0 0 220 140"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        {/* Chimney / exhaust stack */}
+        <path
+          d="M128 128 L134 78 H160 L166 128 Z"
+          fill="rgba(51, 65, 85, 0.62)"
+          stroke="rgba(30, 41, 59, 0.8)"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <rect x="131" y="72" width="32" height="7" rx="2" fill="rgba(30, 41, 59, 0.78)" />
+        {/* Rising dark charcoal smoke puffs */}
+        <circle cx="147" cy="64" r="10" fill="rgba(71, 85, 105, 0.68)" className="orb-puff orb-puff--1" />
+        <circle cx="158" cy="54" r="13" fill="rgba(51, 65, 85, 0.6)" className="orb-puff orb-puff--2" />
+        <circle cx="142" cy="44" r="15" fill="rgba(71, 85, 105, 0.52)" className="orb-puff orb-puff--3" />
+        <circle cx="164" cy="34" r="12" fill="rgba(100, 116, 139, 0.45)" className="orb-puff orb-puff--4" />
+      </svg>
+
+      {/* Scene 4 (6s–8s): Drainage water level gauge / pipe */}
+      <svg
+        className="orb-env-scene orb-env-scene--drainage"
+        viewBox="0 0 220 140"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        {/* Horizontal drainage pipe outline */}
+        <rect
+          x="32"
+          y="58"
+          width="162"
+          height="54"
+          rx="12"
+          fill="rgba(226, 232, 240, 0.55)"
+          stroke="rgba(30, 41, 59, 0.58)"
+          strokeWidth="2.4"
+        />
+        {/* Rising teal-blue water level clip */}
+        <defs>
+          <clipPath id="orbDrainClip">
+            <rect x="34" y="60" width="158" height="50" rx="10" />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#orbDrainClip)">
+          <g className="orb-water-rise">
+            <path
+              d="M24 90 Q46 82 68 90 T112 90 T156 90 T200 90 V130 H24 Z"
+              fill="rgba(14, 165, 233, 0.62)"
+            />
+            <path
+              d="M24 92 Q46 86 68 92 T112 92 T156 92 T200 92"
+              stroke="#0d9488"
+              strokeWidth="2.4"
+              fill="none"
+            />
+          </g>
+        </g>
+        {/* Threshold gauge ticks */}
+        <line x1="176" y1="68" x2="188" y2="68" stroke="rgba(15, 23, 42, 0.62)" strokeWidth="2" strokeLinecap="round" />
+        <line x1="176" y1="84" x2="188" y2="84" stroke="rgba(15, 23, 42, 0.62)" strokeWidth="2" strokeLinecap="round" />
+        <line x1="176" y1="100" x2="188" y2="100" stroke="rgba(15, 23, 42, 0.62)" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}
+
+export function OrbitalEasyEvVisual() {
+  return (
+    <div className="orb-vis orb-vis--easy-ev" aria-hidden="true">
+      {/* Richer warm amber/gold sun */}
+      <div className="orb-ev-sun">
+        <span className="orb-ev-sun__halo" />
+        <span className="orb-ev-sun__core" />
+      </div>
+
+      {/* Crisp dashed sun rays streaming toward the rooftop solar car */}
+      <svg
+        className="orb-ev-rays"
+        viewBox="0 0 330 242"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <line x1="274" y1="58" x2="152" y2="164" className="orb-ev-ray orb-ev-ray--1" />
+        <line x1="282" y1="66" x2="196" y2="164" className="orb-ev-ray orb-ev-ray--2" />
+        <line x1="264" y1="62" x2="112" y2="164" className="orb-ev-ray orb-ev-ray--3" />
+      </svg>
+
+      {/* Road track line */}
+      <div className="orb-ev-track" />
+
+      {/* Higher-contrast solar EV car */}
+      <div className="orb-ev-car-runner">
+        <svg className="orb-ev-car-svg" viewBox="0 0 132 48" fill="none">
+          <ellipse cx="62" cy="11" rx="28" ry="7" fill="rgba(245, 158, 11, 0.62)" className="orb-ev-roof-glow" />
+          <path
+            d="M12 32 L17 20 Q22 14 34 13 L50 9 Q69 7 86 13 L104 19 Q118 22 120 29 L120 34 H12 Z"
+            fill="rgba(30, 41, 59, 0.42)"
+            stroke="rgba(15, 23, 42, 0.85)"
+            strokeWidth="1.9"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M36 14 L50 11 Q66 9.5 82 14 L91 18 H32 Z"
+            fill="rgba(255, 255, 255, 0.86)"
+            stroke="rgba(15, 23, 42, 0.32)"
+            strokeWidth="1"
+          />
+          <path
+            d="M46 8.5 L80 9.5 L78 13 L45 12 Z"
+            fill="rgba(245, 158, 11, 0.92)"
+            stroke="#b45309"
+            strokeWidth="1.2"
+          />
+          <circle cx="34" cy="35" r="7.5" fill="rgba(15, 23, 42, 0.78)" stroke="#0f172a" strokeWidth="1.6" />
+          <circle cx="34" cy="35" r="3" fill="#f8fafc" />
+          <circle cx="98" cy="35" r="7.5" fill="rgba(15, 23, 42, 0.78)" stroke="#0f172a" strokeWidth="1.6" />
+          <circle cx="98" cy="35" r="3" fill="#f8fafc" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+export function OrbitalAcoustiGuardVisual() {
+  return (
+    <div className="orb-vis orb-vis--acoustiguard" aria-hidden="true">
+      <svg
+        className="orb-ag-svg"
+        viewBox="0 0 330 242"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        {/* Ground horizon */}
+        <line x1="22" y1="196" x2="314" y2="196" stroke="rgba(15, 23, 42, 0.34)" strokeWidth="2" strokeLinecap="round" />
+
+        {/* Boundary fence line on the right */}
+        <g stroke="rgba(30, 41, 59, 0.56)" strokeWidth="2.4" strokeLinecap="round">
+          <line x1="226" y1="196" x2="226" y2="132" />
+          <line x1="262" y1="196" x2="262" y2="132" />
+          <line x1="298" y1="196" x2="298" y2="132" />
+          <line x1="216" y1="150" x2="308" y2="150" strokeWidth="1.8" />
+          <line x1="216" y1="172" x2="308" y2="172" strokeWidth="1.8" />
+        </g>
+
+        {/* Acoustic deterrent sensor pole right beside the fence */}
+        <g>
+          <line x1="244" y1="196" x2="244" y2="86" stroke="rgba(15, 23, 42, 0.78)" strokeWidth="3.2" strokeLinecap="round" />
+          {/* Solar cap */}
+          <rect x="228" y="76" width="32" height="7" rx="2" fill="rgba(15, 23, 42, 0.8)" />
+          {/* Sensor node head */}
+          <circle cx="244" cy="96" r="6" fill="#0284c7" className="orb-ag-led" />
+
+          {/* Pulsing blue ripple rings */}
+          <circle cx="244" cy="96" r="10" className="orb-ag-ripple orb-ag-ripple--1" />
+          <circle cx="244" cy="96" r="10" className="orb-ag-ripple orb-ag-ripple--2" />
+          <circle cx="244" cy="96" r="10" className="orb-ag-ripple orb-ag-ripple--3" />
+        </g>
+
+        {/* Prominent, centered-right wild elephant (~1.4× larger, high contrast, never clipped) */}
+        <g className="orb-ag-elephant" transform="translate(86, 86) scale(1.4)">
+          <g fill="rgba(30, 41, 59, 0.82)">
+            {/* Body */}
+            <ellipse cx="44" cy="48" rx="28" ry="18" />
+            {/* Head */}
+            <circle cx="72" cy="39" r="13" />
+            {/* Ear (subtle contrast cutout) */}
+            <ellipse cx="63" cy="40" rx="8" ry="11" fill="rgba(51, 65, 85, 0.9)" stroke="rgba(255, 255, 255, 0.55)" strokeWidth="1" />
+            {/* Trunk */}
+            <path
+              d="M82 41 Q92 47 90 62 Q89 68 83 68"
+              stroke="rgba(30, 41, 59, 0.88)"
+              strokeWidth="5.4"
+              strokeLinecap="round"
+              fill="none"
+            />
+            {/* Crisp white tusk */}
+            <path d="M80 46 Q89 51 95 47" stroke="#f8fafc" strokeWidth="2.1" strokeLinecap="round" fill="none" />
+            {/* Legs */}
+            <rect x="24" y="57" width="8.5" height="22" rx="3.5" />
+            <rect x="38" y="59" width="8" height="20" rx="3.5" />
+            <rect x="54" y="57" width="8.5" height="22" rx="3.5" />
+            <rect x="65" y="59" width="7.5" height="20" rx="3.5" />
+            {/* Tail */}
+            <path d="M17 47 Q10 53 12 62" stroke="rgba(30, 41, 59, 0.8)" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+            {/* Eye */}
+            <circle cx="76" cy="35" r="1.4" fill="#f8fafc" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+export function OrbitalProjectVisual({ projectId }) {
+  if (projectId === 'smart-environment') return <OrbitalSmartEnvVisual />;
+  if (projectId === 'easy-ev') return <OrbitalEasyEvVisual />;
+  if (projectId === 'acoustiguard-ai') return <OrbitalAcoustiGuardVisual />;
   return null;
 }
 

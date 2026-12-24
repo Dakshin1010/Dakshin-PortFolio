@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ProjectVisual, SmartEnvMiniVisual } from '../components/effects/ProjectCardVisuals';
+import { ProjectVisual, OrbitalProjectVisual, SmartEnvMiniVisual } from '../components/effects/ProjectCardVisuals';
 import {
   FrontendRobotVisual,
   BackendPipelineVisual,
@@ -175,7 +175,7 @@ const PROJECTS = [
           'Relays alerts across ridge terrain via multi-hop Semtech SX1262 LoRa mesh to a local Raspberry Pi gateway and farmer web/PWA dashboard, powered by a 25W solar panel + LiFePO4 battery (<2 mA sleep current).',
       },
     ],
-    tags: ['ESP32-S3', 'TinyML', 'TFLite Micro', 'MobileNetV2', 'Q-Learning', 'LoRa', 'Python', 'C++'],
+    tags: ['ESP32-S3', 'TinyML', 'MobileNetV2', 'LoRa', 'Python'],
     featured: true,
   },
 ];
@@ -338,15 +338,72 @@ function ExperienceCard({ item }) {
 /**
  * ProjectsSection
  * Two-phase editorial showcase:
- *   Phase 1 — Pure CSS 60fps 3D orbital carousel (12s linear loop, pauses on hover, click to jump)
+ *   Phase 1 — 60fps rAF-driven 3D orbital carousel (continuous 30°/s spin; hovering any
+ *             card smoothly glides it via shortest angular path to front-center & holds)
  *   Phase 2 — Single-column full-width vertical stack with all live animations intact
  */
 function ProjectsSection() {
   const sectionRef = useRef(null);
   const stackRef = useRef(null);
+  const ringRef = useRef(null);
+  const cardRefs = useRef([]);
+  const captionRefs = useRef([]);
+  const angleRef = useRef(0);
+  const isHoveredRef = useRef(false);
+  const rafRef = useRef(null);
+  const lastTimeRef = useRef(null);
 
   const [isVisible, setIsVisible] = useState(false);
   const [stackVisible, setStackVisible] = useState(false);
+
+  // Continuous 60fps orbital loop via direct DOM transforms (pauses in place on hover)
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return undefined;
+
+    const SLOT_ANGLES = [0, 120, 240];
+    const SPIN_SPEED = 28; // degrees per second (~12.8s per full rotation)
+
+    const animate = (time) => {
+      if (lastTimeRef.current === null) lastTimeRef.current = time;
+      const dt = Math.min((time - lastTimeRef.current) / 1000, 0.05);
+      lastTimeRef.current = time;
+
+      if (!isHoveredRef.current) {
+        angleRef.current -= SPIN_SPEED * dt;
+      }
+
+      if (ringRef.current) {
+        ringRef.current.style.transform = `rotateY(${angleRef.current}deg)`;
+      }
+
+      // Counter-rotate each card's inner wrapper so cards always face forward
+      cardRefs.current.forEach((el, idx) => {
+        if (el) {
+          el.style.transform = `rotateY(${-(angleRef.current + SLOT_ANGLES[idx])}deg)`;
+        }
+      });
+
+      // Keep the caption directly underneath synced to the front-facing card
+      captionRefs.current.forEach((capEl, idx) => {
+        if (capEl) {
+          const rad = ((angleRef.current + SLOT_ANGLES[idx]) * Math.PI) / 180;
+          const facing = Math.cos(rad);
+          const normalized = Math.max(0, Math.min(1, (facing - 0.5) / 0.5));
+          capEl.style.opacity = normalized.toFixed(3);
+          capEl.style.transform = `translateY(${((1 - normalized) * 6).toFixed(2)}px)`;
+        }
+      });
+
+      rafRef.current = requestAnimationFrame(animate);
+    };
+
+    rafRef.current = requestAnimationFrame(animate);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      lastTimeRef.current = null;
+    };
+  }, []);
 
   // Phase 1 visibility (activates section & live SVG animations)
   useEffect(() => {
@@ -423,27 +480,42 @@ function ProjectsSection() {
         </p>
       </div>
 
-      {/* Phase 1 — Pure CSS 60fps 3D Globe-Like Orbital Carousel */}
+      {/* Phase 1 — Pure 60fps 3D Orbital Carousel (hover glides card to front-center) */}
       <div
         className="proj-orbital-wrap"
         aria-roledescription="carousel"
         aria-label="Featured projects orbital showcase"
       >
         <div className="proj-orbital-stage">
-          <div className="proj-orbital-ring">
+          <div ref={ringRef} className="proj-orbital-ring">
             {PROJECTS.map((project, idx) => (
               <div
                 key={project.id}
                 className={`proj-orbital-slot proj-orbital-slot--${idx + 1}`}
+                onMouseEnter={() => {
+                  isHoveredRef.current = true;
+                }}
+                onMouseLeave={() => {
+                  isHoveredRef.current = false;
+                }}
               >
                 <button
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
                   type="button"
                   className={`proj-orbital-card proj-orbital-card--${project.id} proj-orbital-card--slot-${idx + 1}`}
+                  onFocus={() => {
+                    isHoveredRef.current = true;
+                  }}
+                  onBlur={() => {
+                    isHoveredRef.current = false;
+                  }}
                   onClick={() => handleCardClick(project.id)}
                   aria-label={`Jump to ${project.title} (${project.number})`}
                 >
                   <div className="proj-orbital-card__visual" aria-hidden="true">
-                    <ProjectVisual projectId={project.id} />
+                    <OrbitalProjectVisual projectId={project.id} />
                   </div>
                   <div className="proj-orbital-card__body">
                     <div className="proj-orbital-card__meta">
@@ -470,6 +542,9 @@ function ProjectsSection() {
             {PROJECTS.map((project, idx) => (
               <div
                 key={project.id}
+                ref={(el) => {
+                  captionRefs.current[idx] = el;
+                }}
                 className={`proj-orbital-caption-item proj-orbital-caption-item--${idx + 1}`}
               >
                 <p className="proj-orbital-caption__eyebrow">
