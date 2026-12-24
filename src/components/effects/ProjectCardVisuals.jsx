@@ -170,6 +170,56 @@ export function AcoustiGuardVisual() {
         {/* Subtle ground horizon */}
         <line x1="0" y1="138" x2="920" y2="138" stroke="rgba(15, 23, 42, 0.28)" strokeWidth="1.5" />
 
+        {/* Minimalist swaying forest foliage behind the fence (sage-green / olive-slate) */}
+        <g className="ag-foliage">
+          {/* Small tree 1 (behind fence post x=710..760) */}
+          <g className="foliage-sway-slow" style={{ animationDelay: '-0.6s' }}>
+            <line x1="742" y1="138" x2="742" y2="76" stroke="rgba(74, 93, 78, 0.54)" strokeWidth="2.8" strokeLinecap="round" />
+            <ellipse cx="742" cy="64" rx="22" ry="28" fill="rgba(116, 140, 118, 0.48)" />
+            <ellipse cx="732" cy="70" rx="14" ry="18" fill="rgba(96, 120, 99, 0.42)" />
+          </g>
+
+          {/* Small tree 2 (taller, behind far-right fence x=840..895) */}
+          <g className="foliage-sway-alt" style={{ animationDelay: '-1.4s' }}>
+            <line x1="862" y1="138" x2="862" y2="62" stroke="rgba(74, 93, 78, 0.56)" strokeWidth="3" strokeLinecap="round" />
+            <ellipse cx="862" cy="48" rx="26" ry="34" fill="rgba(104, 130, 108, 0.52)" />
+            <ellipse cx="874" cy="58" rx="15" ry="20" fill="rgba(85, 108, 90, 0.42)" />
+          </g>
+
+          {/* Small tree 3 (slender sapling between x=785..820) */}
+          <g className="foliage-sway-slow" style={{ animationDelay: '-2.1s' }}>
+            <line x1="802" y1="138" x2="802" y2="88" stroke="rgba(74, 93, 78, 0.5)" strokeWidth="2.2" strokeLinecap="round" />
+            <ellipse cx="802" cy="78" rx="16" ry="22" fill="rgba(128, 150, 128, 0.48)" />
+          </g>
+
+          {/* Rounded shrub 1 (behind fence x=692..738) */}
+          <g className="foliage-sway-alt" style={{ animationDelay: '-0.9s' }}>
+            <path d="M694 138 Q696 114 716 116 Q734 114 738 138 Z" fill="rgba(116, 140, 118, 0.52)" />
+          </g>
+
+          {/* Rounded shrub 2 (behind fence x=756..816) */}
+          <g className="foliage-sway-slow" style={{ animationDelay: '-1.8s' }}>
+            <path d="M756 138 Q760 112 784 114 Q808 110 816 138 Z" fill="rgba(96, 120, 99, 0.48)" />
+          </g>
+
+          {/* Rounded shrub 3 (right edge x=848..906) */}
+          <g className="foliage-sway-alt" style={{ animationDelay: '-0.3s' }}>
+            <path d="M848 138 Q854 116 878 118 Q900 112 908 138 Z" fill="rgba(112, 136, 114, 0.5)" />
+          </g>
+
+          {/* Minimalist tall grass tufts */}
+          <g className="foliage-sway-alt" style={{ animationDelay: '-1.1s' }} stroke="rgba(85, 108, 90, 0.58)" strokeWidth="1.8" strokeLinecap="round" fill="none">
+            <path d="M726 138 Q722 122 718 116" />
+            <path d="M730 138 Q731 120 734 112" />
+            <path d="M734 138 Q740 124 745 118" />
+          </g>
+          <g className="foliage-sway-slow" style={{ animationDelay: '-2.7s' }} stroke="rgba(85, 108, 90, 0.56)" strokeWidth="1.8" strokeLinecap="round" fill="none">
+            <path d="M826 138 Q822 120 816 112" />
+            <path d="M830 138 Q831 118 834 108" />
+            <path d="M835 138 Q842 122 848 115" />
+          </g>
+        </g>
+
         {/* Forest boundary fence line on the right */}
         <g stroke="rgba(15, 23, 42, 0.38)" strokeWidth="1.8" strokeLinecap="round">
           <line x1="650" y1="138" x2="650" y2="92" />
@@ -527,6 +577,37 @@ export function OrbitalAcoustiGuardVisual() {
       >
         {/* Ground horizon */}
         <line x1="22" y1="196" x2="314" y2="196" stroke="rgba(15, 23, 42, 0.34)" strokeWidth="2" strokeLinecap="round" />
+
+        {/* Minimalist swaying forest foliage behind the fence (sage-green / olive-slate) */}
+        <g className="orb-ag-foliage">
+          {/* Small tree 1 behind fence */}
+          <g className="foliage-sway-slow" style={{ animationDelay: '-0.8s' }}>
+            <line x1="274" y1="196" x2="274" y2="134" stroke="rgba(74, 93, 78, 0.56)" strokeWidth="2.6" strokeLinecap="round" />
+            <ellipse cx="274" cy="122" rx="18" ry="26" fill="rgba(116, 140, 118, 0.5)" />
+            <ellipse cx="265" cy="129" rx="11" ry="15" fill="rgba(96, 120, 99, 0.42)" />
+          </g>
+
+          {/* Small tree 2 on far right */}
+          <g className="foliage-sway-alt" style={{ animationDelay: '-1.6s' }}>
+            <line x1="304" y1="196" x2="304" y2="122" stroke="rgba(74, 93, 78, 0.56)" strokeWidth="2.6" strokeLinecap="round" />
+            <ellipse cx="304" cy="108" rx="18" ry="28" fill="rgba(104, 130, 108, 0.52)" />
+          </g>
+
+          {/* Shrubs behind fence */}
+          <g className="foliage-sway-alt" style={{ animationDelay: '-0.4s' }}>
+            <path d="M250 196 Q254 174 270 176 Q284 174 288 196 Z" fill="rgba(116, 140, 118, 0.54)" />
+          </g>
+          <g className="foliage-sway-slow" style={{ animationDelay: '-2.0s' }}>
+            <path d="M278 196 Q284 176 298 178 Q312 174 316 196 Z" fill="rgba(96, 120, 99, 0.48)" />
+          </g>
+
+          {/* Tall grass tuft */}
+          <g className="foliage-sway-alt" style={{ animationDelay: '-1.2s' }} stroke="rgba(85, 108, 90, 0.58)" strokeWidth="1.8" strokeLinecap="round" fill="none">
+            <path d="M262 196 Q258 180 254 172" />
+            <path d="M266 196 Q267 178 270 170" />
+            <path d="M270 196 Q275 182 279 175" />
+          </g>
+        </g>
 
         {/* Boundary fence line on the right */}
         <g stroke="rgba(30, 41, 59, 0.56)" strokeWidth="2.4" strokeLinecap="round">

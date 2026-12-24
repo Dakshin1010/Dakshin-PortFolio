@@ -9,6 +9,7 @@ import {
   DatabaseRackVisual,
 } from '../components/effects/SkillCardVisuals';
 import DeveloperFigure from '../components/effects/DeveloperFigure';
+import ContactPointerFigure from '../components/effects/ContactPointerFigure';
 import '../assets/styles/dashboard.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -647,14 +648,16 @@ const CONTACT_GMAIL_URL =
  *  - Hover arrow micro-interactions & subtle cursor-following ambient sheen
  */
 function ContactSection({ onBackToTop }) {
-  const sectionRef = useRef(null);
+  const stageRef = useRef(null);
   const cardRef = useRef(null);
   const copyTimerRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [copiedField, setCopiedField] = useState(null);
+  const [isEmailHovered, setIsEmailHovered] = useState(false);
 
+  // Reversible IntersectionObserver on the static outer wrapper
   useEffect(() => {
-    const el = sectionRef.current;
+    const el = stageRef.current;
     if (!el) return undefined;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -665,12 +668,11 @@ function ContactSection({ onBackToTop }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
+        entries.forEach((entry) => {
+          setIsVisible(entry.isIntersecting);
+        });
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
@@ -723,118 +725,160 @@ function ContactSection({ onBackToTop }) {
   return (
     <section
       id="contact"
-      ref={sectionRef}
       className={`editorial-section contact-section${isVisible ? ' is-visible' : ''}`}
       aria-labelledby="contact-heading"
     >
-      <div
-        ref={cardRef}
-        className="contact-card contact-card--split"
-        onMouseMove={handlePointerMove}
-        onMouseLeave={handlePointerLeave}
-      >
-        {/* Subtle cursor-following ambient spotlight sheen */}
-        <div className="contact-card__spotlight" aria-hidden="true" />
+      <div ref={stageRef} className="contact-card-stage">
+        <div
+          ref={cardRef}
+          className="contact-card contact-card--split"
+          onMouseMove={handlePointerMove}
+          onMouseLeave={handlePointerLeave}
+        >
+          {/* Ambient drifting glow orbs + rotating compass ring behind content (z-index: 0) */}
+          <div className="contact-ambient" aria-hidden="true">
+            <span className="contact-orb contact-orb--sky" />
+            <span className="contact-orb contact-orb--slate" />
+            <svg className="contact-compass-svg" viewBox="0 0 260 260" fill="none">
+              <circle
+                cx="130"
+                cy="130"
+                r="108"
+                stroke="rgba(17, 17, 17, 0.22)"
+                strokeWidth="1"
+                strokeDasharray="6 10"
+              />
+              <circle
+                cx="130"
+                cy="130"
+                r="74"
+                stroke="rgba(14, 165, 233, 0.28)"
+                strokeWidth="1"
+                strokeDasharray="24 14"
+              />
+              <circle cx="130" cy="22" r="3" fill="rgba(17, 17, 17, 0.28)" />
+              <circle cx="130" cy="238" r="2.5" fill="rgba(14, 165, 233, 0.4)" />
+            </svg>
+          </div>
 
-        {/* Left Column: Staggered Editorial Pitch & CTA Pills */}
-        <div className="contact-card__left">
-          <p className="section-eyebrow contact-stagger contact-stagger--1">
-            CAREER OPPORTUNITIES
-          </p>
-          <h2 id="contact-heading" className="section-title contact-stagger contact-stagger--2">
-            Ready for the next <em>challenge.</em>
-          </h2>
-          <p className="section-lead contact-card__lead contact-stagger contact-stagger--3">
-            Full-Stack Developer currently building production web apps. Open to discussing
-            engineering roles and impactful opportunities.
-          </p>
-          <div className="editorial-cta-row contact-card__actions contact-stagger contact-stagger--4">
-            <a
-              href={CONTACT_GMAIL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-btn editorial-btn--primary contact-btn-email"
-            >
-              Send an Email <span className="btn-arrow btn-arrow--right" aria-hidden="true">&rarr;</span>
-            </a>
+          {/* Subtle cursor-following ambient spotlight sheen */}
+          <div className="contact-card__spotlight" aria-hidden="true" />
+
+          {/* Left Column: Staggered Editorial Pitch & CTA Pills */}
+          <div className="contact-card__left">
+            <p className="section-eyebrow contact-eyebrow-live contact-stagger contact-stagger--1">
+              <span className="contact-status-dot" aria-hidden="true" />
+              <span>CAREER OPPORTUNITIES</span>
+              <span className="contact-status-label">&middot; Open to Work</span>
+            </p>
+            <h2 id="contact-heading" className="section-title contact-stagger contact-stagger--2">
+              Ready for the next <em>challenge.</em>
+            </h2>
+            <p className="section-lead contact-card__lead contact-stagger contact-stagger--3">
+              Full-Stack Developer currently building production web apps. Open to discussing
+              engineering roles and impactful opportunities.
+            </p>
+            <div className="contact-actions-wrap contact-stagger contact-stagger--4">
+              <ContactPointerFigure isEmailHovered={isEmailHovered} />
+              <div className="editorial-cta-row contact-card__actions">
+                <a
+                  href={CONTACT_GMAIL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-btn editorial-btn--primary contact-btn-email"
+                  onMouseEnter={() => setIsEmailHovered(true)}
+                  onMouseLeave={() => setIsEmailHovered(false)}
+                  onFocus={() => setIsEmailHovered(true)}
+                  onBlur={() => setIsEmailHovered(false)}
+                >
+                  Send an Email <span className="btn-arrow btn-arrow--right" aria-hidden="true">&rarr;</span>
+                </a>
+                <button
+                  type="button"
+                  className="editorial-btn editorial-btn--secondary contact-btn-top"
+                  onClick={onBackToTop}
+                >
+                  Back to Top <span className="btn-arrow btn-arrow--up" aria-hidden="true">&uarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Contact Stack with Line-Draw Dividers & Click-to-Copy */}
+          <div className="contact-card__right" aria-label="Contact details">
+            <div className="contact-row contact-row--name" style={{ '--row-idx': 0 }}>
+              <span className="contact-row__value contact-row__name">Dakshin R</span>
+              <span className="contact-row__line" aria-hidden="true" />
+            </div>
+
+            <div className="contact-row contact-row--interactive contact-row--email" style={{ '--row-idx': 1 }}>
+              <a
+                href={CONTACT_GMAIL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-row__value contact-row__email-link"
+              >
+                dakshinr1010@gmail.com
+              </a>
+              <div className="contact-row__actions">
+                <span
+                  className={`contact-copied-badge${copiedField === 'email' ? ' is-shown' : ''}`}
+                  aria-live="polite"
+                >
+                  Copied!
+                </span>
+                <button
+                  type="button"
+                  className={`contact-copy-btn${copiedField === 'email' ? ' is-copied' : ''}`}
+                  onClick={() => handleCopy('dakshinr1010@gmail.com', 'email')}
+                  aria-label="Copy email address dakshinr1010@gmail.com"
+                  title={copiedField === 'email' ? 'Copied!' : 'Copy email'}
+                >
+                  {copiedField === 'email' ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+              <span className="contact-row__line" aria-hidden="true" />
+            </div>
+
             <button
               type="button"
-              className="editorial-btn editorial-btn--secondary contact-btn-top"
-              onClick={onBackToTop}
+              className="contact-row contact-row--interactive"
+              style={{ '--row-idx': 2 }}
+              onClick={() => handleCopy('+91 6383273550', 'phone')}
+              aria-label="Copy phone number +91 6383273550"
             >
-              Back to Top <span className="btn-arrow btn-arrow--up" aria-hidden="true">&uarr;</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Right Column: Contact Stack with Line-Draw Dividers & Click-to-Copy */}
-        <div className="contact-card__right" aria-label="Contact details">
-          <div className="contact-row contact-row--name" style={{ '--row-idx': 0 }}>
-            <span className="contact-row__value contact-row__name">Dakshin R</span>
-            <span className="contact-row__line" aria-hidden="true" />
-          </div>
-
-          <div className="contact-row contact-row--interactive contact-row--email" style={{ '--row-idx': 1 }}>
-            <a
-              href={CONTACT_GMAIL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-row__value contact-row__email-link"
-            >
-              dakshinr1010@gmail.com
-            </a>
-            <div className="contact-row__actions">
+              <span className="contact-row__value">+91 6383273550</span>
               <span
-                className={`contact-copied-badge${copiedField === 'email' ? ' is-shown' : ''}`}
+                className={`contact-copied-badge${copiedField === 'phone' ? ' is-shown' : ''}`}
                 aria-live="polite"
               >
-                Copied &#10003;
+                Copied!
               </span>
-              <button
-                type="button"
-                className="contact-copy-btn"
-                onClick={() => handleCopy('dakshinr1010@gmail.com', 'email')}
-                aria-label="Copy email address dakshinr1010@gmail.com"
-                title="Copy email"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-            </div>
-            <span className="contact-row__line" aria-hidden="true" />
-          </div>
+              <span className="contact-row__line" aria-hidden="true" />
+            </button>
 
-          <button
-            type="button"
-            className="contact-row contact-row--interactive"
-            style={{ '--row-idx': 2 }}
-            onClick={() => handleCopy('+91 6383273550', 'phone')}
-            aria-label="Copy phone number +91 6383273550"
-          >
-            <span className="contact-row__value">+91 6383273550</span>
-            <span
-              className={`contact-copied-badge${copiedField === 'phone' ? ' is-shown' : ''}`}
-              aria-live="polite"
+            <a
+              href="https://www.linkedin.com/in/dakshin-ravi-07486b417/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-row contact-row--interactive contact-row--link"
+              style={{ '--row-idx': 3 }}
             >
-              Copied &#10003;
-            </span>
-            <span className="contact-row__line" aria-hidden="true" />
-          </button>
-
-          <a
-            href="https://www.linkedin.com/in/dakshin-ravi-07486b417/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contact-row contact-row--interactive contact-row--link"
-            style={{ '--row-idx': 3 }}
-          >
-            <span className="contact-row__value">
-              LinkedIn <span className="contact-row__arrow" aria-hidden="true">&#8599;</span>
-            </span>
-            <span className="contact-row__line" aria-hidden="true" />
-          </a>
+              <span className="contact-row__value">
+                LinkedIn <span className="contact-row__arrow" aria-hidden="true">&#8599;</span>
+              </span>
+              <span className="contact-row__line" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

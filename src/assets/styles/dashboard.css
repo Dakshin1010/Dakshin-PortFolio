@@ -2459,7 +2459,26 @@
   50% { opacity: 1; }
 }
 
-/* Project 03: AcoustiGuard AI — Fence, Approaching Elephant & Soundwave Ripples */
+/* Project 03: AcoustiGuard AI — Foliage, Fence, Approaching Elephant & Soundwave Ripples */
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+.foliage-sway-slow {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: gentleSway 4.5s ease-in-out infinite;
+}
+
+.foliage-sway-alt {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: gentleSway 3.6s ease-in-out infinite reverse;
+}
+
 .ag-scene-svg {
   position: absolute;
   left: 0;
@@ -2528,6 +2547,111 @@
 
 .contact-section {
   padding-bottom: clamp(5rem, 10vh, 7.5rem);
+  overflow-x: clip;
+}
+
+.contact-card-stage {
+  position: relative;
+  width: 100%;
+}
+
+/* Ambient drifting glow orbs + slowly rotating compass ring behind card content */
+.contact-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.contact-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  will-change: transform;
+}
+
+.contact-orb--sky {
+  top: 10%;
+  left: 44%;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(14, 165, 233, 0) 70%);
+  animation: contactOrbDriftA 14s ease-in-out infinite;
+}
+
+.contact-orb--slate {
+  bottom: 4%;
+  right: 32%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(71, 85, 105, 0.12) 0%, rgba(71, 85, 105, 0) 70%);
+  animation: contactOrbDriftB 18s ease-in-out infinite;
+}
+
+@keyframes contactOrbDriftA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(28px, -18px) scale(1.08); }
+  66% { transform: translate(-20px, 22px) scale(0.95); }
+}
+
+@keyframes contactOrbDriftB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, -24px) scale(1.1); }
+}
+
+.contact-compass-svg {
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  width: 250px;
+  height: 250px;
+  margin-left: -125px;
+  margin-top: -125px;
+  opacity: 0.18;
+  will-change: transform;
+  animation: contactCompassSpin 36s linear infinite;
+}
+
+@keyframes contactCompassSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Open to Work live status indicator */
+.contact-eyebrow-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  flex-shrink: 0;
+}
+
+.contact-status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(16, 185, 129, 0.55);
+  animation: contactStatusPulse 2.4s ease-out infinite;
+}
+
+@keyframes contactStatusPulse {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+.contact-status-label {
+  color: #059669;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 /* Main white rounded Contact card with scroll reveal + cursor spotlight */
@@ -2583,7 +2707,7 @@
 .contact-card__left,
 .contact-card__right {
   position: relative;
-  z-index: 1;
+  z-index: 10;
 }
 
 .contact-card__lead {
@@ -2592,18 +2716,238 @@
   margin-right: 0;
 }
 
-.contact-card__actions {
-  margin-top: 1.7rem;
-  justify-content: flex-start;
+.contact-actions-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  margin-top: 1.35rem;
 }
 
-/* Staggered left-side typography entrance */
+.contact-card__actions {
+  margin-top: 0;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+/* Playful minimalist pointing character immediately LEFT of Send an Email, facing RIGHT */
+.contact-pointer-char {
+  position: relative;
+  width: 104px;
+  height: 108px;
+  margin-right: -12px;
+  margin-left: -14px;
+  margin-bottom: -6px;
+  flex-shrink: 0;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  transform: translateX(-16px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.contact-section.is-visible .contact-pointer-char {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Flip horizontally so the character faces RIGHT toward the Send an Email button */
+.contact-pointer-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transform: scaleX(-1);
+}
+
+.cp-pose-viewer {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cpPoseViewer 6s ease-in-out infinite;
+}
+
+@keyframes cpPoseViewer {
+  0%, 28% { opacity: 1; transform: scale(1); }
+  34%, 92% { opacity: 0; transform: scale(0.96); }
+  97%, 100% { opacity: 1; transform: scale(1); }
+}
+
+.cp-viewer-bob {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cpViewerBob 6s ease-in-out infinite;
+}
+
+@keyframes cpViewerBob {
+  0%, 100% { transform: translateY(0); }
+  8%, 20% { transform: translateY(-3px); }
+  14%, 26% { transform: translateY(0); }
+}
+
+.cp-viewer-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cpViewerNod 6s ease-in-out infinite;
+}
+
+@keyframes cpViewerNod {
+  0%, 100% { transform: rotate(0deg); }
+  9% { transform: rotate(-3deg); }
+  18% { transform: rotate(2.5deg); }
+  26% { transform: rotate(0deg); }
+}
+
+.cp-wave-arm {
+  transform-origin: 82px 74px;
+  animation: cpWaveArm 6s ease-in-out infinite;
+}
+
+@keyframes cpWaveArm {
+  0%, 100% { transform: rotate(0deg); }
+  6% { transform: rotate(-10deg); }
+  12% { transform: rotate(10deg); }
+  18% { transform: rotate(-10deg); }
+  24% { transform: rotate(8deg); }
+  30% { transform: rotate(0deg); }
+  94% { transform: rotate(-4deg); }
+}
+
+.cp-wave-hand {
+  transform-origin: 48px 42px;
+  animation: cpWaveHand 6s ease-in-out infinite;
+}
+
+@keyframes cpWaveHand {
+  0%, 100% { transform: rotate(0deg); }
+  6% { transform: rotate(-14deg); }
+  12% { transform: rotate(14deg); }
+  18% { transform: rotate(-14deg); }
+  24% { transform: rotate(12deg); }
+  30% { transform: rotate(0deg); }
+}
+
+.cp-wave-arc {
+  animation: cpWaveArc 6s ease-in-out infinite;
+}
+
+@keyframes cpWaveArc {
+  0%, 31%, 100% { opacity: 0; }
+  6%, 12%, 18%, 24% { opacity: 0.9; }
+}
+
+.cp-pose-button {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cpPoseButton 6s ease-in-out infinite;
+}
+
+@keyframes cpPoseButton {
+  0%, 28% { opacity: 0; transform: scale(0.96); }
+  34%, 92% { opacity: 1; transform: scale(1); }
+  97%, 100% { opacity: 0; transform: scale(0.96); }
+}
+
+.cp-body-lean {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cpBodyLean 6s ease-in-out infinite;
+}
+
+/* Forward lean toward button during the 4 taps (34%–90%), relaxing upright at reset */
+@keyframes cpBodyLean {
+  0%, 31%, 94%, 100% { transform: translateY(0) rotate(0deg); }
+  38%, 85% { transform: translateY(-1.5px) rotate(-3deg); }
+  42%, 55%, 68%, 81% { transform: translateY(-0.5px) rotate(-4.2deg); }
+}
+
+.cp-pointer-arm {
+  transform-origin: 100px 82px;
+  animation: cpArmNudge 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* 4 crisp taps at 42%, 55%, 68%, 81% — negative X moves visually RIGHT in flipped SVG */
+@keyframes cpArmNudge {
+  0%, 34%, 92%, 100% { transform: translateX(0) rotate(0deg); }
+  38% { transform: translateX(0) rotate(1.2deg); }
+  42% { transform: translateX(-8px) rotate(-1.5deg); }
+  47% { transform: translateX(0) rotate(0.6deg); }
+  51% { transform: translateX(0) rotate(1.2deg); }
+  55% { transform: translateX(-8px) rotate(-1.5deg); }
+  60% { transform: translateX(0) rotate(0.6deg); }
+  64% { transform: translateX(0) rotate(1.2deg); }
+  68% { transform: translateX(-8px) rotate(-1.5deg); }
+  73% { transform: translateX(0) rotate(0.6deg); }
+  77% { transform: translateX(0) rotate(1.2deg); }
+  81% { transform: translateX(-8px) rotate(-1.5deg); }
+  87% { transform: translateX(0) rotate(0deg); }
+}
+
+.cp-tap-ripple {
+  fill: none;
+  stroke: rgba(14, 165, 233, 0.78);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: cpTapRipple 6s ease-out infinite;
+}
+
+@keyframes cpTapRipple {
+  0%, 39%, 48%, 52%, 61%, 65%, 74%, 78%, 88%, 100% { transform: scale(0.4); opacity: 0; }
+  42%, 55%, 68%, 81% { transform: scale(1); opacity: 0.9; }
+  47%, 60%, 73%, 86% { transform: scale(2.2); opacity: 0; }
+}
+
+.cp-head-group {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Happy "yes, click it!" reaction when hovering Send an Email */
+.contact-pointer-char.is-email-hovered .cp-pose-viewer {
+  animation: none;
+  opacity: 0;
+}
+
+.contact-pointer-char.is-email-hovered .cp-pose-button {
+  animation: none;
+  opacity: 1;
+}
+
+.contact-pointer-char.is-email-hovered .cp-pointer-arm,
+.contact-pointer-char.is-email-hovered .cp-tap-ripple,
+.contact-pointer-char.is-email-hovered .cp-body-lean {
+  animation-play-state: paused;
+}
+
+.contact-pointer-char.is-email-hovered .cp-head-group {
+  transform: rotate(7deg) translateY(-2px);
+}
+
+/* Subtle micro-push on Send an Email synced to the 4 exact tap timestamps (42%, 55%, 68%, 81%) */
+.contact-section.is-visible .contact-btn-email {
+  animation: contactEmailTap 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.contact-section.is-visible .contact-btn-email:hover {
+  animation: none;
+}
+
+@keyframes contactEmailTap {
+  0%, 39%, 46%, 52%, 59%, 65%, 72%, 78%, 85%, 100% { transform: translateX(0) scale(1); }
+  42%, 55%, 68%, 81% { transform: translateX(2px) scale(0.97); }
+}
+
+/* Staggered left-side typography entrance (0s, 0.08s, 0.16s, 0.24s) */
 .contact-stagger {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(28px);
   transition:
-    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
 }
 
@@ -2612,10 +2956,10 @@
   transform: translateY(0);
 }
 
-.contact-section.is-visible .contact-stagger--1 { transition-delay: 0.14s; }
-.contact-section.is-visible .contact-stagger--2 { transition-delay: 0.24s; }
-.contact-section.is-visible .contact-stagger--3 { transition-delay: 0.34s; }
-.contact-section.is-visible .contact-stagger--4 { transition-delay: 0.44s; }
+.contact-section.is-visible .contact-stagger--1 { transition-delay: 0s; }
+.contact-section.is-visible .contact-stagger--2 { transition-delay: 0.08s; }
+.contact-section.is-visible .contact-stagger--3 { transition-delay: 0.16s; }
+.contact-section.is-visible .contact-stagger--4 { transition-delay: 0.24s; }
 
 /* Subtle arrow & lift polish for CTA buttons */
 .btn-arrow {
@@ -2625,7 +2969,9 @@
 
 .contact-btn-email:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px rgba(17, 17, 17, 0.24);
+  box-shadow:
+    0 16px 32px rgba(17, 17, 17, 0.24),
+    0 0 0 4px rgba(14, 165, 233, 0.14);
 }
 
 .contact-btn-email:hover .btn-arrow--right {
@@ -2650,8 +2996,10 @@
 .contact-row {
   position: relative;
   width: 100%;
-  padding: 1.05rem 0;
+  padding: 1.05rem 0.5rem;
+  margin: 0 -0.5rem;
   border: none;
+  border-radius: 10px;
   background: transparent;
   display: flex;
   align-items: center;
@@ -2661,6 +3009,7 @@
   text-decoration: none;
   font-family: 'Inter', sans-serif;
   color: #111111;
+  transition: background-color 0.22s ease;
 }
 
 .contact-row__value {
@@ -2672,12 +3021,12 @@
   letter-spacing: -0.01em;
   color: #1f2329;
   opacity: 0;
-  transform: translateX(-12px);
+  transform: translateX(36px);
   transition:
-    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.22s ease;
-  transition-delay: calc(0.32s + var(--row-idx, 0) * 0.08s), 0s, 0s;
+  transition-delay: calc(0.14s + var(--row-idx, 0) * 0.08s), calc(0.14s + var(--row-idx, 0) * 0.08s), 0s;
 }
 
 .contact-section.is-visible .contact-row__value {
@@ -2717,8 +3066,13 @@
   cursor: pointer;
 }
 
+.contact-row--interactive:hover {
+  background-color: rgba(17, 17, 17, 0.025);
+}
+
 .contact-row--interactive:hover .contact-row__value {
-  transform: translateX(6px);
+  transform: translateX(4px);
+  transition-delay: 0s;
   color: #111111;
 }
 
@@ -2784,7 +3138,17 @@
   color: #111111;
   border-color: rgba(17, 17, 17, 0.35);
   background-color: #ffffff;
-  transform: scale(1.06);
+  transform: scale(1.08);
+}
+
+.contact-copy-btn:active {
+  transform: scale(0.94);
+}
+
+.contact-copy-btn.is-copied {
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.5);
+  background-color: rgba(16, 185, 129, 0.08);
 }
 
 .contact-copy-btn:focus-visible {
@@ -2931,6 +3295,17 @@
   }
 }
 
+@media (max-width: 640px) {
+  .contact-pointer-char {
+    display: none;
+  }
+
+  .contact-card__actions {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
 @media (max-width: 480px) {
   .glass-halo-grid {
     grid-template-columns: 1fr;
@@ -3019,12 +3394,29 @@
   }
 
   .skill-card,
+  .foliage-sway-slow,
+  .foliage-sway-alt,
   .proj-orbital-wrap,
   .proj-orbital-ring,
   .proj-orbital-card,
   .proj-orbital-caption,
   .project-card,
   .contact-card,
+  .contact-orb,
+  .contact-compass-svg,
+  .contact-status-dot::after,
+  .contact-pointer-char,
+  .cp-pose-viewer,
+  .cp-viewer-bob,
+  .cp-viewer-head,
+  .cp-wave-arm,
+  .cp-wave-hand,
+  .cp-wave-arc,
+  .cp-pose-button,
+  .cp-body-lean,
+  .cp-pointer-arm,
+  .cp-tap-ripple,
+  .contact-btn-email,
   .contact-stagger,
   .contact-row__value,
   .contact-row__line {
