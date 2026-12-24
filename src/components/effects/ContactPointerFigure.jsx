@@ -2,10 +2,13 @@ import React from 'react';
 
 /**
  * ContactPointerFigure
- * Two-pose pure layered SVG character standing LEFT of "Send an Email ->".
- *   - Phase A (0%–32%):  Faces forward toward the viewer, pointing at the screen ("Hey, you!").
- *   - Phase B (32%–92%): Turns right toward the button and taps its left edge 4 crisp times.
- *   - Phase C (92%–100%): Smoothly resets to repeat seamlessly forever.
+ * Two-pose layered SVG character standing LEFT of "Send an Email ->".
+ *   - Scroll IN (0s -> 0.95s): Carries/lifts the button right (Pose B stride), then drops it.
+ *   - Loop (1.1s+, 6.0s infinite):
+ *       0% -> 32%:  Faces forward toward the viewer, waving hello with a friendly nod.
+ *       32% -> 92%: Turns right toward the button and taps its left border 4 quick times.
+ *       92% -> 100%: Loops seamlessly back to the wave.
+ *   - Exit (isVisible=false): Loops stop immediately; turns left and carries button off-screen.
  * Driven purely by CSS @keyframes (zero React setState per frame, pointer-events: none).
  */
 export default function ContactPointerFigure({ isEmailHovered }) {
@@ -24,7 +27,120 @@ export default function ContactPointerFigure({ isEmailHovered }) {
         <ellipse cx="102" cy="176" rx="34" ry="5" fill="#0f172a" fillOpacity="0.1" />
 
         {/* ============================================================
-            POSE A (0%–32%): Facing Viewer — "Hey, you!" Point at Screen
+            POSE C (0s–0.95s & Exit): Carrying "Send an Email ->"
+            Both arms bent forward underneath the button; wave & tap hidden.
+            ============================================================ */}
+        <g className="cp-pose-carry">
+          {/* Far/Left Leg (walking stride during carry-in) */}
+          <g className="cp-leg cp-leg--far">
+            <path
+              d="M96 128 L91 152 L93 170"
+              stroke="#2b5272"
+              strokeWidth="13"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M78 175 C78 170 84 167 97 167 C100 167 101 172 99 175 Z"
+              fill="#7a512b"
+            />
+          </g>
+
+          {/* Near/Right Leg (walking stride during carry-in) */}
+          <g className="cp-leg cp-leg--near">
+            <path
+              d="M110 128 L113 152 L111 170"
+              stroke="#366287"
+              strokeWidth="13.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M96 175 C96 170 103 167 116 167 C119 167 120 172 118 175 Z"
+              fill="#8b5e34"
+            />
+          </g>
+
+          {/* Upper body leaning slightly forward under button weight */}
+          <g className="cp-carry-upper">
+            {/* Far carrying arm bent forward & underneath button */}
+            <path
+              d="M98 78 L66 108 L18 122"
+              stroke="#c4811b"
+              strokeWidth="10.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="15" cy="122" r="5" fill="#e5bc96" />
+
+            {/* Crisp white shirt peeking in front */}
+            <path
+              d="M84 78 C84 68 91 64 98 64 L98 128 L83 126 Z"
+              fill="#f8fafc"
+              stroke="#cbd5e1"
+              strokeWidth="1"
+            />
+
+            {/* Mustard-yellow jacket torso */}
+            <path
+              d="M90 70 C92 62 104 61 114 66 C122 70 124 84 122 100 L118 128 L90 128 Z"
+              fill="#d99326"
+              stroke="#b47314"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+            <rect x="98" y="106" width="14" height="11" rx="2" fill="#c7831b" stroke="#a66910" strokeWidth="0.9" />
+
+            {/* Head looking forward toward button */}
+            <rect x="94" y="50" width="12" height="15" rx="4.5" fill="#e5bc96" />
+            <path
+              d="M80 34 C80 20 91 14 104 15 C115 16 120 26 118 39 C116 50 109 56 97 56 C87 56 81 51 80 44 L76 40 L80 36 Z"
+              fill="#f0cba6"
+            />
+            <path
+              d="M79 31 C78 16 90 9 105 11 C116 12 122 21 120 33 C117 28 111 24 104 24 C95 24 87 26 79 31 Z"
+              fill="#1e293b"
+            />
+            <path
+              d="M112 24 C117 24 120 30 119 38 C117 38 114 35 113 30 Z"
+              fill="#1e293b"
+            />
+            <rect x="81" y="30" width="13" height="9" rx="3" fill="rgba(255,255,255,0.45)" stroke="#1e293b" strokeWidth="1.6" />
+            <line x1="94" y1="34" x2="110" y2="33" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" />
+            <circle cx="86" cy="34.5" r="1.6" fill="#0f172a" />
+            <path
+              d="M81 46 Q87 51 94 47"
+              stroke="#7c2d12"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              fill="none"
+            />
+
+            {/* Near carrying arm bent forward & underneath button */}
+            <path
+              d="M100 84 L66 114 L18 128"
+              stroke="#d99326"
+              strokeWidth="11.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <rect
+              x="16"
+              y="122"
+              width="7"
+              height="10.5"
+              rx="2"
+              transform="rotate(-12 19.5 127.25)"
+              fill="#f8fafc"
+              stroke="#cbd5e1"
+              strokeWidth="1"
+            />
+            <circle cx="14" cy="128" r="5.3" fill="#f0cba6" />
+          </g>
+        </g>
+
+        {/* ============================================================
+            POSE A (0%–32%): Facing Viewer — "Hey, you!" Wave Hello
             ============================================================ */}
         <g className="cp-pose-viewer">
           {/* Legs (upright, facing forward) */}
@@ -118,30 +234,34 @@ export default function ContactPointerFigure({ isEmailHovered }) {
           <circle cx="14" cy="136" r="6" className="cp-tap-ripple" />
 
           {/* Far/Left Leg */}
-          <path
-            d="M96 128 L91 152 L93 170"
-            stroke="#2b5272"
-            strokeWidth="13"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M78 175 C78 170 84 167 97 167 C100 167 101 172 99 175 Z"
-            fill="#7a512b"
-          />
+          <g className="cp-leg cp-leg--far">
+            <path
+              d="M96 128 L91 152 L93 170"
+              stroke="#2b5272"
+              strokeWidth="13"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M78 175 C78 170 84 167 97 167 C100 167 101 172 99 175 Z"
+              fill="#7a512b"
+            />
+          </g>
 
           {/* Near/Right Leg */}
-          <path
-            d="M110 128 L113 152 L111 170"
-            stroke="#366287"
-            strokeWidth="13.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M96 175 C96 170 103 167 116 167 C119 167 120 172 118 175 Z"
-            fill="#8b5e34"
-          />
+          <g className="cp-leg cp-leg--near">
+            <path
+              d="M110 128 L113 152 L111 170"
+              stroke="#366287"
+              strokeWidth="13.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M96 175 C96 170 103 167 116 167 C119 167 120 172 118 175 Z"
+              fill="#8b5e34"
+            />
+          </g>
 
           {/* Upper Body & Head leaning forward toward the button */}
           <g className="cp-body-lean">

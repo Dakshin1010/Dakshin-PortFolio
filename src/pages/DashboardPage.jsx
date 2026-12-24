@@ -10,6 +10,7 @@ import {
 } from '../components/effects/SkillCardVisuals';
 import DeveloperFigure from '../components/effects/DeveloperFigure';
 import ContactPointerFigure from '../components/effects/ContactPointerFigure';
+import ContactPusherFigure from '../components/effects/ContactPusherFigure';
 import '../assets/styles/dashboard.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -304,7 +305,7 @@ function ExperienceCard({ item }) {
           setIsVisible(entry.isIntersecting);
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.25 }
     );
 
     observer.observe(el);
@@ -672,7 +673,7 @@ function ContactSection({ onBackToTop }) {
           setIsVisible(entry.isIntersecting);
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.25 }
     );
 
     observer.observe(el);
@@ -778,34 +779,41 @@ function ContactSection({ onBackToTop }) {
               Full-Stack Developer currently building production web apps. Open to discussing
               engineering roles and impactful opportunities.
             </p>
-            <div className="contact-actions-wrap contact-stagger contact-stagger--4">
-              <ContactPointerFigure isEmailHovered={isEmailHovered} />
-              <div className="editorial-cta-row contact-card__actions">
-                <a
-                  href={CONTACT_GMAIL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-btn editorial-btn--primary contact-btn-email"
-                  onMouseEnter={() => setIsEmailHovered(true)}
-                  onMouseLeave={() => setIsEmailHovered(false)}
-                  onFocus={() => setIsEmailHovered(true)}
-                  onBlur={() => setIsEmailHovered(false)}
-                >
-                  Send an Email <span className="btn-arrow btn-arrow--right" aria-hidden="true">&rarr;</span>
-                </a>
-                <button
-                  type="button"
-                  className="editorial-btn editorial-btn--secondary contact-btn-top"
-                  onClick={onBackToTop}
-                >
-                  Back to Top <span className="btn-arrow btn-arrow--up" aria-hidden="true">&uarr;</span>
-                </button>
+            <div className="contact-actions-wrap">
+              {/* Layer 1 (Outer): Scroll-in / scroll-out translation ONLY */}
+              <div className="contact-left-outer">
+                {/* Layer 2 (Inner): Arrival drop bounce + continuous wave/4-tap loop ONLY */}
+                <div className="contact-left-inner">
+                  <ContactPointerFigure isEmailHovered={isEmailHovered} />
+                  <a
+                    href={CONTACT_GMAIL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-btn editorial-btn--primary contact-btn-email"
+                    onMouseEnter={() => setIsEmailHovered(true)}
+                    onMouseLeave={() => setIsEmailHovered(false)}
+                    onFocus={() => setIsEmailHovered(true)}
+                    onBlur={() => setIsEmailHovered(false)}
+                  >
+                    Send an Email <span className="btn-arrow btn-arrow--right" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
               </div>
+              <button
+                type="button"
+                className="editorial-btn editorial-btn--secondary contact-btn-top"
+                onClick={onBackToTop}
+              >
+                Back to Top <span className="btn-arrow btn-arrow--up" aria-hidden="true">&uarr;</span>
+              </button>
             </div>
           </div>
 
-          {/* Right Column: Contact Stack with Line-Draw Dividers & Click-to-Copy */}
-          <div className="contact-card__right" aria-label="Contact details">
+          {/* Right Column: Layer 1 (Outer) = Scroll-in / scroll-out ONLY */}
+          <div className="contact-right-outer">
+            {/* Layer 2 (Inner) = Continuous phone-call / happy jump loop ONLY */}
+            <div className="contact-right-inner">
+              <div className="contact-card__right" aria-label="Contact details">
             <div className="contact-row contact-row--name" style={{ '--row-idx': 0 }}>
               <span className="contact-row__value contact-row__name">Dakshin R</span>
               <span className="contact-row__line" aria-hidden="true" />
@@ -851,7 +859,7 @@ function ContactSection({ onBackToTop }) {
 
             <button
               type="button"
-              className="contact-row contact-row--interactive"
+              className="contact-row contact-row--interactive contact-row--phone"
               style={{ '--row-idx': 2 }}
               onClick={() => handleCopy('+91 6383273550', 'phone')}
               aria-label="Copy phone number +91 6383273550"
@@ -866,18 +874,21 @@ function ContactSection({ onBackToTop }) {
               <span className="contact-row__line" aria-hidden="true" />
             </button>
 
-            <a
-              href="https://www.linkedin.com/in/dakshin-ravi-07486b417/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-row contact-row--interactive contact-row--link"
-              style={{ '--row-idx': 3 }}
-            >
-              <span className="contact-row__value">
-                LinkedIn <span className="contact-row__arrow" aria-hidden="true">&#8599;</span>
-              </span>
-              <span className="contact-row__line" aria-hidden="true" />
-            </a>
+              <a
+                href="https://www.linkedin.com/in/dakshin-ravi-07486b417/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-row contact-row--interactive contact-row--link"
+                style={{ '--row-idx': 3 }}
+              >
+                <span className="contact-row__value">
+                  LinkedIn <span className="contact-row__arrow" aria-hidden="true">&#8599;</span>
+                </span>
+                <span className="contact-row__line" aria-hidden="true" />
+              </a>
+            </div>
+            <ContactPusherFigure />
+            </div>
           </div>
         </div>
       </div>

@@ -2671,14 +2671,17 @@
   opacity: 0;
   transform: translateY(40px) scale(0.97);
   transition:
-    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease 0.6s;
   will-change: transform, opacity;
 }
 
 .contact-section.is-visible .contact-card {
   opacity: 1;
   transform: translateY(0) scale(1);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-card__spotlight {
@@ -2716,12 +2719,54 @@
   margin-right: 0;
 }
 
+/* ============================================================================
+   Contact Two-Layer Animation Architecture (COMPLETE REPLACEMENT)
+   - Outer wrapper (.contact-left-outer / .contact-right-outer):
+       Scroll-in / scroll-out translation ONLY.
+       Exit transition delays opacity fade so the characters visibly carry/pull
+       the elements off-screen before fading out.
+   - Inner wrapper (.contact-left-inner / .contact-right-inner) & child gestures:
+       Arrival settle + continuous idle/gesture loops ONLY, delayed until after
+       the entrance completes. Stopped immediately when .is-visible is removed.
+   ============================================================================ */
+
 .contact-actions-wrap {
   position: relative;
   display: flex;
   align-items: flex-end;
-  gap: 0;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 1.35rem;
+}
+
+/* ---------- LEFT LAYER 1 (OUTER): Scroll IN / OUT ONLY ---------- */
+.contact-left-outer {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translate(-220px, 40px);
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease 0.6s;
+  will-change: transform, opacity;
+}
+
+.contact-section.is-visible .contact-left-outer {
+  opacity: 1;
+  transform: translate(0, 0);
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease 0s;
+}
+
+/* ---------- LEFT LAYER 2 (INNER): Carry + Wave + 4-Tap Loop ---------- */
+.contact-left-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  flex-shrink: 0;
 }
 
 .contact-card__actions {
@@ -2730,7 +2775,7 @@
   flex-shrink: 0;
 }
 
-/* Playful minimalist pointing character immediately LEFT of Send an Email, facing RIGHT */
+/* Exit state: turns left toward bottom-left corner while carrying button */
 .contact-pointer-char {
   position: relative;
   width: 104px;
@@ -2741,19 +2786,15 @@
   flex-shrink: 0;
   pointer-events: none;
   z-index: 12;
-  opacity: 0;
-  transform: translateX(-16px);
-  transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+  transform: scaleX(-1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Entered state: faces forward/right beside "Send an Email ->" */
 .contact-section.is-visible .contact-pointer-char {
-  opacity: 1;
-  transform: translateX(0);
+  transform: scaleX(1);
 }
 
-/* Flip horizontally so the character faces RIGHT toward the Send an Email button */
 .contact-pointer-svg {
   width: 100%;
   height: 100%;
@@ -2762,10 +2803,40 @@
   transform: scaleX(-1);
 }
 
+/* Pose C (Carry-in & Exit): both arms bent forward underneath button.
+   Visible on 0s–1.05s and exit; hidden once wave/tap loop starts at 1.05s. */
+.cp-pose-carry {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  opacity: 1;
+  transition: opacity 0s linear;
+}
+
+.contact-section.is-visible .cp-pose-carry {
+  opacity: 0;
+  transition: opacity 0.14s ease 1.0s;
+}
+
+.contact-pointer-char.is-email-hovered .cp-pose-carry {
+  opacity: 0;
+  transition: none;
+}
+
+.cp-carry-upper {
+  transform-origin: 100px 126px;
+  transform: rotate(-5deg);
+}
+
+/* Pose A (Viewer wave) — strictly hidden during exit & carry-in (0s–1.05s),
+   loops 0%–32% after 1.05s (NO fill-mode: both so it stays opacity: 0 during delay!) */
 .cp-pose-viewer {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: cpPoseViewer 6s ease-in-out infinite;
+  opacity: 0;
+}
+
+.contact-section.is-visible .cp-pose-viewer {
+  animation: cpPoseViewer 6s ease-in-out 1.05s infinite;
 }
 
 @keyframes cpPoseViewer {
@@ -2777,7 +2848,10 @@
 .cp-viewer-bob {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: cpViewerBob 6s ease-in-out infinite;
+}
+
+.contact-section.is-visible .cp-viewer-bob {
+  animation: cpViewerBob 6s ease-in-out 1.05s infinite;
 }
 
 @keyframes cpViewerBob {
@@ -2789,7 +2863,10 @@
 .cp-viewer-head {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: cpViewerNod 6s ease-in-out infinite;
+}
+
+.contact-section.is-visible .cp-viewer-head {
+  animation: cpViewerNod 6s ease-in-out 1.05s infinite;
 }
 
 @keyframes cpViewerNod {
@@ -2801,7 +2878,10 @@
 
 .cp-wave-arm {
   transform-origin: 82px 74px;
-  animation: cpWaveArm 6s ease-in-out infinite;
+}
+
+.contact-section.is-visible .cp-wave-arm {
+  animation: cpWaveArm 6s ease-in-out 1.05s infinite;
 }
 
 @keyframes cpWaveArm {
@@ -2816,7 +2896,10 @@
 
 .cp-wave-hand {
   transform-origin: 48px 42px;
-  animation: cpWaveHand 6s ease-in-out infinite;
+}
+
+.contact-section.is-visible .cp-wave-hand {
+  animation: cpWaveHand 6s ease-in-out 1.05s infinite;
 }
 
 @keyframes cpWaveHand {
@@ -2829,7 +2912,11 @@
 }
 
 .cp-wave-arc {
-  animation: cpWaveArc 6s ease-in-out infinite;
+  opacity: 0;
+}
+
+.contact-section.is-visible .cp-wave-arc {
+  animation: cpWaveArc 6s ease-in-out 1.05s infinite;
 }
 
 @keyframes cpWaveArc {
@@ -2837,10 +2924,16 @@
   6%, 12%, 18%, 24% { opacity: 0.9; }
 }
 
+/* Pose B (Side 4-tap) — strictly hidden during exit & carry-in (0s–1.05s),
+   loops 32%–92% after 1.05s */
 .cp-pose-button {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: cpPoseButton 6s ease-in-out infinite;
+  opacity: 0;
+}
+
+.contact-section.is-visible .cp-pose-button {
+  animation: cpPoseButton 6s ease-in-out 1.05s infinite;
 }
 
 @keyframes cpPoseButton {
@@ -2849,13 +2942,42 @@
   97%, 100% { opacity: 0; transform: scale(0.96); }
 }
 
+/* Walking stride while carrying "Send an Email ->" in (0s -> 0.95s) */
+.cp-leg {
+  transform-origin: 103px 128px;
+}
+
+.contact-section.is-visible .cp-leg--near {
+  animation: cpCarryStrideNear 0.95s ease-in-out 1 both;
+}
+
+.contact-section.is-visible .cp-leg--far {
+  animation: cpCarryStrideFar 0.95s ease-in-out 1 both;
+}
+
+@keyframes cpCarryStrideNear {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(10deg); }
+  50% { transform: rotate(-9deg); }
+  78% { transform: rotate(6deg); }
+}
+
+@keyframes cpCarryStrideFar {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(-10deg); }
+  50% { transform: rotate(9deg); }
+  78% { transform: rotate(-6deg); }
+}
+
 .cp-body-lean {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: cpBodyLean 6s ease-in-out infinite;
 }
 
-/* Forward lean toward button during the 4 taps (34%–90%), relaxing upright at reset */
+.contact-section.is-visible .cp-body-lean {
+  animation: cpBodyLean 6s ease-in-out 1.05s infinite;
+}
+
 @keyframes cpBodyLean {
   0%, 31%, 94%, 100% { transform: translateY(0) rotate(0deg); }
   38%, 85% { transform: translateY(-1.5px) rotate(-3deg); }
@@ -2864,10 +2986,12 @@
 
 .cp-pointer-arm {
   transform-origin: 100px 82px;
-  animation: cpArmNudge 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* 4 crisp taps at 42%, 55%, 68%, 81% — negative X moves visually RIGHT in flipped SVG */
+.contact-section.is-visible .cp-pointer-arm {
+  animation: cpArmNudge 6s cubic-bezier(0.22, 1, 0.36, 1) 1.05s infinite;
+}
+
 @keyframes cpArmNudge {
   0%, 34%, 92%, 100% { transform: translateX(0) rotate(0deg); }
   38% { transform: translateX(0) rotate(1.2deg); }
@@ -2891,7 +3015,10 @@
   transform-box: fill-box;
   transform-origin: center;
   opacity: 0;
-  animation: cpTapRipple 6s ease-out infinite;
+}
+
+.contact-section.is-visible .cp-tap-ripple {
+  animation: cpTapRipple 6s ease-out 1.05s infinite;
 }
 
 @keyframes cpTapRipple {
@@ -2906,7 +3033,6 @@
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Happy "yes, click it!" reaction when hovering Send an Email */
 .contact-pointer-char.is-email-hovered .cp-pose-viewer {
   animation: none;
   opacity: 0;
@@ -2927,13 +3053,28 @@
   transform: rotate(7deg) translateY(-2px);
 }
 
-/* Subtle micro-push on Send an Email synced to the 4 exact tap timestamps (42%, 55%, 68%, 81%) */
+/* Exit state: button slightly lifted as character bends/carries it off-screen left */
+.contact-btn-email {
+  transform: translateY(-10px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+}
+
+/* Arrival drop bounce (~0.85s -> 1.0s), then synced 4-tap micro-push loop (1.05s+) */
 .contact-section.is-visible .contact-btn-email {
-  animation: contactEmailTap 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform: translateY(0);
+  animation:
+    contactEmailDrop 0.2s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both,
+    contactEmailTap 6s cubic-bezier(0.22, 1, 0.36, 1) 1.05s infinite;
 }
 
 .contact-section.is-visible .contact-btn-email:hover {
   animation: none;
+}
+
+@keyframes contactEmailDrop {
+  0% { transform: translateY(-10px); }
+  60% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
 }
 
 @keyframes contactEmailTap {
@@ -2987,10 +3128,256 @@
   transform: translateY(-3px);
 }
 
-/* Right-side contact stack */
+/* ---------- RIGHT LAYER 1 (OUTER): Scroll IN / OUT ONLY ---------- */
+.contact-right-outer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  opacity: 0;
+  transform: translateX(480px);
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease 0.6s;
+  will-change: transform, opacity;
+}
+
+.contact-section.is-visible .contact-right-outer {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease 0s;
+}
+
+/* ---------- RIGHT LAYER 2 (INNER): Contact bar + Pusher character ---------- */
+.contact-right-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
 .contact-card__right {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Side-profile / front-facing character wrapper aligned straight with +91 6383273550 */
+.contact-pusher-char {
+  position: relative;
+  top: 28px;
+  width: 78px;
+  height: 124px;
+  margin-left: -4px;
+  margin-right: -14px;
+  flex-shrink: 0;
+  pointer-events: none;
+  opacity: 0.96;
+  transform-origin: center bottom;
+}
+
+/* Both poses share the exact same box and crossfade at arrival (0.95s) */
+.contact-pusher-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Pose A (Side-profile pusher): visible on Scroll IN (0–0.95s) & Exit */
+.contact-pusher-profile {
+  opacity: 1;
+  transition: opacity 0.08s ease;
+}
+
+.contact-section.is-visible .contact-pusher-profile {
+  opacity: 0;
+  transition: opacity 0.22s ease 0.95s;
+}
+
+/* Pose B (Front-facing casual/phone): hidden on Scroll IN & Exit, fades in at 0.95s */
+.contact-pusher-front {
+  opacity: 0;
+  transition: opacity 0s linear;
+}
+
+.contact-section.is-visible .contact-pusher-front {
+  opacity: 1;
+  transition: opacity 0.24s ease 0.95s;
+}
+
+/* 6.6s Phone-Call + Happy Jump Loop starts at 1.95s (after 0.95s push + 1.0s casual pause) */
+.contact-section.is-visible .contact-pusher-char {
+  animation: pusherHappyJump 6.6s cubic-bezier(0.22, 1, 0.36, 1) 1.95s infinite;
+}
+
+@keyframes pusherHappyJump {
+  0%, 85%, 100% { transform: translateY(0) scaleX(1) scaleY(1); }
+  87% { transform: translateY(2px) scaleX(1.06) scaleY(0.94); }
+  91% { transform: translateY(-20px) scaleX(0.96) scaleY(1.05); }
+  95% { transform: translateY(2px) scaleX(1.06) scaleY(0.94); }
+  97.5% { transform: translateY(0) scaleX(1) scaleY(1); }
+}
+
+/* Exit state: Pose A leans backward (+8deg), gripping right border & pulling bar off-screen */
+.pusher-body {
+  transform-origin: 62px 122px;
+  transform: rotate(8deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll IN (0s -> 0.95s): Pose A leans forward (-8deg) while pushing the bar into place */
+.contact-section.is-visible .pusher-body {
+  transform: rotate(-8deg) translateX(-2px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pusher-leg {
+  transform-origin: 62px 122px;
+}
+
+.contact-section.is-visible .pusher-leg--near {
+  animation: pusherStrideNear 0.95s ease-in-out 1 both;
+}
+
+.contact-section.is-visible .pusher-leg--far {
+  animation: pusherStrideFar 0.95s ease-in-out 1 both;
+}
+
+@keyframes pusherStrideNear {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(10deg); }
+  50% { transform: rotate(-9deg); }
+  78% { transform: rotate(6deg); }
+}
+
+@keyframes pusherStrideFar {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(-10deg); }
+  50% { transform: rotate(9deg); }
+  78% { transform: rotate(-6deg); }
+}
+
+/* Connected shoulder-pivoted arm rig:
+   - .pusher-arm-idle hangs down (mirrors right arm) and taps left on 0–10%
+   - .pusher-arm-call is the natural 2-segment bent-elbow pose beside the ear for 10–86% */
+.pusher-arm-idle {
+  transform-origin: 38px 74px;
+  opacity: 1;
+}
+
+.contact-section.is-visible .pusher-arm-idle {
+  animation: pusherArmIdle 6.6s cubic-bezier(0.22, 1, 0.36, 1) 1.95s infinite;
+}
+
+@keyframes pusherArmIdle {
+  0%, 100% { opacity: 1; transform: rotate(0deg); }
+  4% { opacity: 1; transform: rotate(48deg); }
+  6% { opacity: 1; transform: rotate(58deg); }
+  9% { opacity: 1; transform: rotate(34deg); }
+  12% { opacity: 0; transform: rotate(12deg); }
+  13%, 84% { opacity: 0; transform: rotate(0deg); }
+  87%, 96% { opacity: 1; transform: rotate(0deg); }
+}
+
+.pusher-arm-call {
+  transform-origin: 38px 74px;
+  opacity: 0;
+  transform: rotate(-32deg);
+}
+
+.contact-section.is-visible .pusher-arm-call {
+  animation: pusherArmCall 6.6s cubic-bezier(0.22, 1, 0.36, 1) 1.95s infinite;
+}
+
+/* Smoothly pivots up from shoulder into bent-elbow ear pose, holds 5s, lowers back before jump */
+@keyframes pusherArmCall {
+  0%, 10%, 87%, 100% { opacity: 0; transform: rotate(-34deg); }
+  14%, 82% { opacity: 1; transform: rotate(0deg); }
+  85% { opacity: 0.45; transform: rotate(-18deg); }
+}
+
+.pusher-smartphone {
+  opacity: 0;
+}
+
+.contact-section.is-visible .pusher-smartphone {
+  animation: pusherPhoneShow 6.6s ease-in-out 1.95s infinite;
+}
+
+@keyframes pusherPhoneShow {
+  0%, 10%, 85%, 100% { opacity: 0; }
+  14%, 82% { opacity: 1; }
+}
+
+/* Front-facing head gentle nod during the 5-second phone call */
+.pusher-head {
+  transform-origin: 59px 60px;
+}
+
+.contact-section.is-visible .pusher-head {
+  animation: pusherHeadTalk 6.6s ease-in-out 1.95s infinite;
+}
+
+@keyframes pusherHeadTalk {
+  0%, 10%, 85%, 100% { transform: rotate(0deg); }
+  22%, 42%, 62% { transform: rotate(-4deg); }
+  32%, 52%, 72% { transform: rotate(3.5deg); }
+}
+
+.pusher-talk-waves {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.contact-section.is-visible .pusher-talk-waves {
+  animation: pusherTalkWaves 6.6s ease-in-out 1.95s infinite;
+}
+
+@keyframes pusherTalkWaves {
+  0%, 12%, 83%, 100% { opacity: 0; transform: scale(0.85); }
+  20%, 32%, 44%, 56%, 68%, 78% { opacity: 0.92; transform: scale(1.1); }
+  26%, 38%, 50%, 62%, 73% { opacity: 0.25; transform: scale(0.95); }
+}
+
+.pusher-tap-ripple {
+  fill: none;
+  stroke: rgba(14, 165, 233, 0.78);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.contact-section.is-visible .pusher-tap-ripple {
+  animation: pusherTapRipple 6.6s ease-out 1.95s infinite;
+}
+
+@keyframes pusherTapRipple {
+  0%, 2%, 12%, 100% { transform: scale(0.4); opacity: 0; }
+  6% { transform: scale(1); opacity: 0.92; }
+  10% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Synced subtle tap highlight + scale(0.985) on the +91 6383273550 row */
+.contact-section.is-visible .contact-row--phone {
+  animation: phoneRowTap 6.6s cubic-bezier(0.22, 1, 0.36, 1) 1.95s infinite;
+}
+
+@keyframes phoneRowTap {
+  0%, 2%, 10%, 100% {
+    transform: scale(1);
+    background-color: transparent;
+  }
+  5% {
+    transform: scale(0.985);
+    background-color: rgba(14, 165, 233, 0.09);
+  }
 }
 
 .contact-row {
@@ -3020,13 +3407,11 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   color: #1f2329;
-  opacity: 0;
-  transform: translateX(36px);
+  opacity: 1;
+  transform: translateX(0);
   transition:
-    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.22s ease;
-  transition-delay: calc(0.14s + var(--row-idx, 0) * 0.08s), calc(0.14s + var(--row-idx, 0) * 0.08s), 0s;
 }
 
 .contact-section.is-visible .contact-row__value {
@@ -3293,13 +3678,29 @@
     grid-template-columns: 1fr;
     gap: 2.2rem;
   }
-}
 
-@media (max-width: 640px) {
+  .contact-pusher-char,
   .contact-pointer-char {
     display: none;
   }
 
+  .contact-left-outer {
+    transform: none;
+    opacity: 1;
+  }
+
+  .contact-right-outer {
+    transform: none;
+    opacity: 1;
+  }
+
+  .contact-actions-wrap {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
   .contact-card__actions {
     justify-content: center;
     width: 100%;
@@ -3406,6 +3807,20 @@
   .contact-compass-svg,
   .contact-status-dot::after,
   .contact-pointer-char,
+  .contact-left-outer,
+  .contact-left-inner,
+  .contact-right-outer,
+  .contact-right-inner,
+  .contact-pusher-char,
+  .pusher-body,
+  .pusher-leg,
+  .pusher-arm-idle,
+  .pusher-arm-call,
+  .pusher-smartphone,
+  .pusher-head,
+  .pusher-talk-waves,
+  .pusher-tap-ripple,
+  .contact-row--phone,
   .cp-pose-viewer,
   .cp-viewer-bob,
   .cp-viewer-head,
@@ -3413,6 +3828,7 @@
   .cp-wave-hand,
   .cp-wave-arc,
   .cp-pose-button,
+  .cp-leg,
   .cp-body-lean,
   .cp-pointer-arm,
   .cp-tap-ripple,
@@ -3454,6 +3870,29 @@
 
   .proj-orbital-caption-item--1 {
     opacity: 1;
+  }
+
+  .contact-pusher-profile {
+    opacity: 0;
+    transition: none;
+  }
+
+  .contact-pusher-front {
+    opacity: 1;
+    transition: none;
+  }
+
+  .cp-pose-carry {
+    opacity: 0;
+    transition: none;
+  }
+
+  .cp-pose-viewer {
+    opacity: 1;
+  }
+
+  .cp-pose-button {
+    opacity: 0;
   }
 
   .contact-card__spotlight {
