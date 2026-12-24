@@ -3586,8 +3586,19 @@
 }
 
 @media (max-width: 768px) {
+  /* 1. Global Mobile Safety (Zero Horizontal Scroll) */
+  html,
+  body,
+  #about,
+  #skills,
+  #experience,
+  #projects,
+  #contact {
+    overflow-x: clip;
+  }
+
   .editorial-hero {
-    padding-top: 8.2rem;
+    padding-top: 5.5rem;
     min-height: auto;
   }
 
@@ -3595,22 +3606,53 @@
     display: none;
   }
 
+  /* 4. Top Navigation Bar — Single Clean Row on Mobile */
   .editorial-header__inner {
-    grid-template-columns: 1fr auto;
-    row-gap: 0.75rem;
-    padding: 0.85rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .editorial-brand {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
   }
 
   .editorial-pill-nav {
-    grid-column: 1 / -1;
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    justify-content: flex-start;
+    gap: 0.12rem;
+    padding: 0.22rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .editorial-pill-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .editorial-nav-link {
-    padding: 0.42rem 0.65rem;
-    font-size: 0.78rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.36rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .editorial-hire-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.44rem 0.82rem;
+    font-size: 0.72rem;
+    min-height: 36px;
   }
 
   .portrait-stage {
@@ -3668,41 +3710,190 @@
     margin-right: 0.25rem;
   }
 
+  /* 3. Projects Section — Mobile 3D Orbital Carousel & Stacked Cards */
+  .proj-orbital-stage {
+    height: 235px;
+    perspective: 820px;
+  }
+
+  .proj-orbital-ring {
+    --orbit-radius: 170px;
+  }
+
+  .proj-orbital-card {
+    width: 220px;
+    height: 176px;
+    margin-left: -110px;
+    margin-top: -88px;
+    padding: 1rem 1.05rem;
+    border-radius: 20px;
+  }
+
+  .proj-orbital-card__title {
+    font-size: 1.02rem;
+    line-height: 1.2;
+  }
+
+  .proj-orbital-card__chip {
+    font-size: 0.66rem;
+    padding: 0.2rem 0.48rem;
+  }
+
+  .project-card {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+
+  .project-card__title {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+  }
+
+  .project-card__desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
   .projects-grid,
   .project-features--grid,
   .env-mini-grid {
     grid-template-columns: 1fr;
   }
 
+  /* 2. Contact Section — Vertical Stack, BOTH Characters Scaled & Animated */
+  .contact-card {
+    padding: 2rem 1.15rem 2.3rem;
+    border-radius: 22px;
+  }
+
   .contact-card--split {
-    grid-template-columns: 1fr;
-    gap: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 36px;
   }
 
-  .contact-pusher-char,
-  .contact-pointer-char {
-    display: none;
-  }
-
-  .contact-left-outer {
-    transform: none;
-    opacity: 1;
-  }
-
-  .contact-right-outer {
-    transform: none;
-    opacity: 1;
+  .contact-card__left {
+    width: 100%;
+    text-align: left;
   }
 
   .contact-actions-wrap {
-    justify-content: center;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 0.65rem;
     width: 100%;
+  }
+
+  /* Left Character + "Send an Email ->": scaled down cleanly, animation preserved */
+  .contact-left-outer {
+    transform: translate(-160px, 28px);
+  }
+
+  .contact-section.is-visible .contact-left-outer {
+    transform: translate(0, 0);
+  }
+
+  .contact-pointer-char {
+    display: block;
+    width: 82px;
+    height: 86px;
+    margin-left: -10px;
+    margin-right: -10px;
+    margin-bottom: -4px;
+    scale: 0.75;
+    transform-origin: bottom center;
+  }
+
+  /* Right Character + Contact Bar: full width minus 64px, scaled down aligned with phone */
+  .contact-right-outer {
+    width: 100%;
+    transform: translateX(180px);
+  }
+
+  .contact-section.is-visible .contact-right-outer {
+    transform: translateX(0);
+  }
+
+  .contact-right-inner {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .contact-card__right {
+    width: 100%;
+    max-width: calc(100% - 64px);
+    flex: 1 1 auto;
+  }
+
+  .contact-pusher-char {
+    display: block;
+    top: 22px;
+    width: 68px;
+    height: 112px;
+    margin-left: -4px;
+    margin-right: -10px;
+    scale: 0.72;
+    transform-origin: right center;
+  }
+
+  /* Comfortable thumb-tap targets (min-height: 44px) */
+  .contact-btn-email,
+  .contact-btn-top {
+    min-height: 44px;
+    padding: 0.7rem 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-row {
+    min-height: 44px;
+    padding: 0.85rem 0.25rem;
+    margin: 0 -0.25rem;
+  }
+
+  .contact-row__value {
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-row__name {
+    font-size: 1.35rem;
+  }
+
+  .contact-copy-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
 @media (max-width: 640px) {
+  .editorial-header__inner {
+    gap: 0.35rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .editorial-brand {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .editorial-nav-link {
+    padding: 0.32rem 0.52rem;
+    font-size: 0.68rem;
+  }
+
+  .editorial-hire-btn {
+    padding: 0.38rem 0.68rem;
+    font-size: 0.68rem;
+  }
+
   .contact-card__actions {
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
   }
 }
@@ -3710,6 +3901,41 @@
 @media (max-width: 480px) {
   .glass-halo-grid {
     grid-template-columns: 1fr;
+  }
+
+  .proj-orbital-stage {
+    height: 215px;
+  }
+
+  .proj-orbital-ring {
+    --orbit-radius: 155px;
+  }
+
+  .proj-orbital-card {
+    width: 200px;
+    height: 164px;
+    margin-left: -100px;
+    margin-top: -82px;
+    padding: 0.9rem 0.95rem;
+  }
+
+  .contact-card {
+    padding: 1.75rem 0.95rem 2rem;
+  }
+
+  .contact-card__right {
+    max-width: calc(100% - 58px);
+  }
+
+  .contact-pusher-char {
+    scale: 0.68;
+    margin-right: -12px;
+  }
+
+  .contact-pointer-char {
+    scale: 0.72;
+    margin-left: -12px;
+    margin-right: -14px;
   }
 }
 
